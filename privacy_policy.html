@@ -31,35 +31,35 @@
 
   <!-- ========== HEBREW ========== -->
   <div class="key">
-    🔒 <b>בקצרה:</b> כל המרות הקבצים ב-ConvertNest מתבצעות <b>מקומית, בתוך הדפדפן שלך</b>. הקבצים שלך אינם נשלחים לשום שרת ואינם עוזבים את המכשיר.
+    🔒 <b>בקצרה:</b> המרות הקבצים הרגילות ב-ConvertNest מתבצעות <b>מקומית, בתוך הדפדפן שלך</b>. פיצ׳רי AI אופציונליים שולחים את התוכן הרלוונטי ישירות לספק שבחרת, ורק כאשר אתה מפעיל אותם.
   </div>
 
   <h2>1. איזה מידע נאסף</h2>
   <div class="card">
-    <b>אנחנו לא אוספים כלום.</b> אין הרשמה, אין חשבון, אין מעקב, אין אנליטיקס ואין פרסומות. האפליקציה אינה שולחת מידע אישי לאף גורם.
+    <b>אנחנו לא מפעילים איסוף מידע משלנו.</b> אין הרשמה, אין חשבון, אין אנליטיקס ואין פרסומות מצד ConvertNest. חיבורי רשת מתבצעים רק לצורך טעינת ספריות קוד חיצוניות או שימוש יזום בפיצ׳רי AI, כמפורט בהמשך.
   </div>
 
   <h2>2. עיבוד הקבצים</h2>
   <div class="card">
     כל ההמרות (תמונות, אודיו, וידאו, מסמכים, טקסט) רצות כולן בדפדפן באמצעות טכנולוגיית <code>WebAssembly</code> ו-<code>Canvas</code>.
-    הקבצים נטענים לזיכרון הזמני של הדפדפן בלבד ונמחקים כשסוגרים את הדף. הם לעולם אינם מועלים לרשת.
+    הקבצים נטענים לזיכרון הזמני של הדפדפן בלבד ונמחקים כשסוגרים את הדף. הם אינם מועלים לרשת במסגרת ההמרות הרגילות. אם PDF דורש סיסמת פתיחה, הסיסמה משמשת בזיכרון רק לצורך הפעולה הנוכחית ואינה נשמרת.
   </div>
 
   <h2>3. אחסון מקומי</h2>
   <div class="card">
-    ההגדרות שלך (שפה, ערכת צבע, שם משתמש, מפתח API אם הוזן, והיסטוריית המרות בסיסית) נשמרות ב-<code>localStorage</code> של הדפדפן, על המכשיר שלך בלבד. ניתן לנקות אותן בכל רגע דרך ההגדרות או ניקוי נתוני האתר.
+    ההגדרות שלך (שפה, ערכת צבע, שם משתמש והיסטוריית המרות בסיסית) נשמרות ב-<code>localStorage</code> של הדפדפן. מפתח API נשמר כברירת מחדל רק למשך סשן הדפדפן; רק אם בוחרים במפורש “זכור את המפתח במכשיר” הוא נשמר ב-<code>localStorage</code>. ניתן להסיר אותו בכל רגע באמצעות “שכח מפתח” או ניקוי נתוני האתר.
   </div>
 
   <h2>4. פיצ׳רי בינה מלאכותית (Pro · BYOK)</h2>
   <div class="card">
     פיצ׳רים אופציונליים כמו תמלול, סיכום ותיאור תמונה דורשים <b>מפתח API משלך</b> (Gemini / OpenAI / Claude).
     כאשר אתה משתמש בהם, הטקסט או האודיו הרלוונטי נשלח <b>ישירות מהדפדפן שלך אל הספק שבחרת</b> — ולא דרכנו.
-    השימוש כפוף למדיניות הפרטיות של אותו ספק. המפתח נשמר על המכשיר בלבד ואינו נשלח אלינו.
+    השימוש כפוף למדיניות הפרטיות של אותו ספק. המפתח נשלח רק לספק שבחרת לצורך הקריאה ואינו נשלח אלינו. כברירת מחדל הוא נשמר רק לסשן, אלא אם בחרת במפורש לזכור אותו במכשיר.
   </div>
 
   <h2>5. ספריות חיצוניות</h2>
   <div class="card">
-    לצורך המרות מדיה ומסמכים נטענות ספריות קוד פתוח מרשתות CDN ציבוריות (למשל ffmpeg.wasm, pdf.js). אלו קבצי קוד בלבד — הקבצים שלך אינם נשלחים אליהן.
+    לצורך המרות מדיה ומסמכים נטענות ספריות קוד פתוח מרשתות CDN ציבוריות (למשל ffmpeg.wasm, pdf.js ו-Tesseract.js). בשימוש הראשון ב-OCR יורדים גם נתוני השפה שנבחרה (עברית ו/או אנגלית), והדפדפן עשוי לשמור אותם במטמון. אלו קבצי קוד ומודל בלבד — התמונות ומסמכי ה-PDF שלך מעובדים מקומית ואינם נשלחים אליהן.
   </div>
 
   <h2>6. יצירת קשר</h2>
@@ -69,32 +69,32 @@
 
   <!-- ========== ENGLISH ========== -->
   <div class="key">
-    🔒 <b>In short:</b> every file conversion in ConvertNest runs <b>locally, inside your browser</b>. Your files are never sent to any server and never leave your device.
+    🔒 <b>In short:</b> standard file conversions in ConvertNest run <b>locally, inside your browser</b>. Optional AI features send only the relevant content directly to the provider you chose, and only when you use them.
   </div>
 
   <h2 style="direction:ltr;text-align:left">1. What we collect</h2>
   <div class="card" style="direction:ltr;text-align:left">
-    <b>Nothing.</b> No sign-up, no account, no tracking, no analytics, no ads. The app sends no personal data to anyone.
+    <b>ConvertNest does not run its own data collection.</b> There is no sign-up, account, analytics or advertising. Network connections are used only to load external code libraries or when you intentionally use an AI feature, as described below.
   </div>
 
   <h2 style="direction:ltr;text-align:left">2. File processing</h2>
   <div class="card" style="direction:ltr;text-align:left">
-    All conversions (images, audio, video, documents, text) run entirely in your browser via <code>WebAssembly</code> and <code>Canvas</code>. Files are held only in temporary browser memory and are discarded when you close the page. They are never uploaded.
+    All conversions (images, audio, video, documents, text) run entirely in your browser via <code>WebAssembly</code> and <code>Canvas</code>. Files are held only in temporary browser memory and are discarded when you close the page. They are not uploaded as part of standard conversions. If a PDF requires an open password, that password is used in memory only for the current operation and is not saved.
   </div>
 
   <h2 style="direction:ltr;text-align:left">3. Local storage</h2>
   <div class="card" style="direction:ltr;text-align:left">
-    Your settings (language, theme, username, an API key if you enter one, and a basic conversion history) are saved in the browser's <code>localStorage</code>, on your device only. You can clear them anytime from Settings or by clearing site data.
+    Your settings (language, theme, username and basic conversion history) are saved in the browser's <code>localStorage</code>. API keys are session-only by default; only if you explicitly choose “Remember key on this device” are they persisted in <code>localStorage</code>. You can remove the key at any time with “Forget key” or by clearing site data.
   </div>
 
   <h2 style="direction:ltr;text-align:left">4. AI features (Pro · BYOK)</h2>
   <div class="card" style="direction:ltr;text-align:left">
-    Optional features like transcription, summary and image description require <b>your own API key</b> (Gemini / OpenAI / Claude). When you use them, the relevant text or audio is sent <b>directly from your browser to the provider you chose</b> — not through us. That use is governed by the provider's own privacy policy. The key is stored on your device only and is never sent to us.
+    Optional features like transcription, summary and image description require <b>your own API key</b> (Gemini / OpenAI / Claude). When you use them, the relevant text or audio is sent <b>directly from your browser to the provider you chose</b> — not through us. That use is governed by the provider's own privacy policy. The key is sent only to the provider you selected for the request and is never sent to us. By default it is kept only for the browser session unless you explicitly choose to remember it on the device.
   </div>
 
   <h2 style="direction:ltr;text-align:left">5. Third-party libraries</h2>
   <div class="card" style="direction:ltr;text-align:left">
-    Media and document conversions load open-source libraries from public CDNs (e.g. ffmpeg.wasm, pdf.js). These are code files only — your files are never sent to them.
+    Media and document conversions load open-source libraries from public CDNs (e.g. ffmpeg.wasm, pdf.js and Tesseract.js). On first OCR use, the selected Hebrew and/or English language data is also downloaded and may be cached by the browser. These are code and model files only — your images and PDFs are processed locally and are never sent to those CDNs.
   </div>
 
   <h2 style="direction:ltr;text-align:left">6. Contact</h2>
