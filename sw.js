@@ -26,9 +26,10 @@
    - Version-pinned CDN libraries: network-first, cached as an offline fallback (ffmpeg excluded: large, COEP-sensitive).
    - Never touches non-GET requests or other origins (AI providers, LM Studio, custom endpoints)
      — except the share-target POST, which is handled first. */
-const VERSION = "convertnest-v1.4.1";
+const VERSION = "convertnest-v1.5.1";
 const RUNTIME_LIBS = 'convertnest-runtime-libs-v5';
 const SHARE_CACHE = 'convertnest-share';   // not versioned: survives updates (part מ״ב §6)
+const OFFLINE_CACHE = 'convertnest-offline-v1'; // engines the user chose to download (Settings) — not versioned, survives updates
 const CORE = ["./", "./manifest.json", "./icon-192.png", "./icon-512.png", "./privacy_policy.html"];
 
 self.addEventListener("install", e => {
@@ -45,6 +46,13 @@ self.addEventListener("activate", e => {
     ).map(k => caches.delete(k)))).then(() => self.clients.claim())
   );
 });
+
+/* URLs in the offline pack, kept in memory so the fetch handler can decide synchronously.
+   Refreshed on start-up and when the page says the pack changed. */
+let offlineSet = new Set();
+function loadOfflineSet(){ return caches.has(OFFLINE_CACHE).then(has => has ? caches.open(OFFLINE_CACHE).then(c => c.keys()) : []).then(ks => { offlineSet = new Set(ks.map(r => r.url)); }).catch(() => {}); }
+loadOfflineSet();
+self.addEventListener('message', e => { if (e.data && e.data.type === 'offline-updated') e.waitUntil(loadOfflineSet()); });
 
 /* ---------- Share target: files shared from WhatsApp / gallery / file manager ---------- */
 async function handleShare(req){
@@ -75,6 +83,30 @@ function offlinePage(){
 }
 function withTimeout(p, ms){ return new Promise((res, rej) => { const t = setTimeout(() => rej(new Error('timeout')), ms); p.then(v => { clearTimeout(t); res(v); }, e => { clearTimeout(t); rej(e); }); }); }
 
+/* Selected version-pinned CDN libraries: network first, cached as an offline fallback. null = leave alone. */
+function netOrLib(req, url){
+  const runtimeOrigins = new Set(['https://unpkg.com','https://cdn.jsdelivr.net','https://cdnjs.cloudflare.com','https://cdn.sheetjs.com','https://tessdata.projectnaptha.com']);
+  const isFfmpeg = url.href.includes('@ffmpeg/') || url.href.includes('/ffmpeg');
+  const allowedLib = [
+    'jspdf@2.5.2','jspdf/2.5.2','pdfjs-dist@3.11.174','pdf.js/3.11.174',
+    'xlsx-0.20.3','mammoth@1.6.0','heic2any@0.0.4','js-yaml@4.1.0','js-yaml/4.1.0',
+    'qrcode-generator@1.4.4','jszip@3.10.1','jszip/3.10.1','marked@12.0.2','marked/12.0.2',
+    'pdf-lib@1.17.1','pdf-lib/1.17.1','@zxing/library@0.21.3','zxing-library/0.21.3',
+    'tesseract.js@5.1.1','tesseract.js/5.1.1','tesseract.js-core@v5.0.0','tesseract.js-core@5.0.0','tesseract.js-core/v5.0.0',
+    'tessdata.projectnaptha.com/4.0.0/eng','tessdata.projectnaptha.com/4.0.0/heb',
+    '@neslinesli93/qpdf-wasm@0.3.1','@mediapipe/selfie_segmentation@0.1.1675465747'
+  ].some(token => url.href.includes(token));
+  if (!runtimeOrigins.has(url.origin) || isFfmpeg || !allowedLib) return null;
+  return (
+    fetch(req).then(res => {
+      if (res && (res.ok || res.type === 'opaque')) {
+        const copy = res.clone(); caches.open(RUNTIME_LIBS).then(c => c.put(req, copy)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(req).then(hit => hit || Response.error()))
+  );
+}
+
 self.addEventListener("fetch", e => {
   const req = e.request;
   const url = new URL(req.url);
@@ -88,27 +120,15 @@ self.addEventListener("fetch", e => {
   // Never touch non-GET requests (AI calls, LM Studio, custom endpoints) — part ע״ט §8.
   if (req.method !== "GET") return;
 
-  // Selected version-pinned CDN libraries: network first, cache as an offline fallback.
+  // Other origins: engines the user downloaded for offline use first (ffmpeg included), then the library rule.
   if (url.origin !== self.location.origin) {
-    const runtimeOrigins = new Set(['https://unpkg.com','https://cdn.jsdelivr.net','https://cdnjs.cloudflare.com','https://cdn.sheetjs.com','https://tessdata.projectnaptha.com']);
-    const isFfmpeg = url.href.includes('@ffmpeg/') || url.href.includes('/ffmpeg');
-    const allowedLib = [
-      'jspdf@2.5.2','jspdf/2.5.2','pdfjs-dist@3.11.174','pdf.js/3.11.174',
-      'xlsx-0.20.3','mammoth@1.6.0','heic2any@0.0.4','js-yaml@4.1.0','js-yaml/4.1.0',
-      'qrcode-generator@1.4.4','jszip@3.10.1','jszip/3.10.1','marked@12.0.2','marked/12.0.2',
-      'pdf-lib@1.17.1','pdf-lib/1.17.1','@zxing/library@0.21.3','zxing-library/0.21.3',
-      'tesseract.js@5.1.1','tesseract.js/5.1.1','tesseract.js-core@v5.0.0','tesseract.js-core@5.0.0','tesseract.js-core/v5.0.0',
-      'tessdata.projectnaptha.com/4.0.0/eng','tessdata.projectnaptha.com/4.0.0/heb'
-    ].some(token => url.href.includes(token));
-    if (!runtimeOrigins.has(url.origin) || isFfmpeg || !allowedLib) return;
-    e.respondWith(
-      fetch(req).then(res => {
-        if (res && (res.ok || res.type === 'opaque')) {
-          const copy = res.clone(); caches.open(RUNTIME_LIBS).then(c => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      }).catch(() => caches.match(req).then(hit => hit || Response.error()))
-    );
+    // Only answer when the file IS in the offline pack (or the device is offline) — otherwise the browser
+    // fetches as before (ffmpeg is COEP-sensitive, so the SW must not re-fetch it on a normal online load).
+    if (offlineSet.has(req.url) || (self.navigator && self.navigator.onLine === false && /^https:\/\/(unpkg\.com|cdn\.jsdelivr\.net|tessdata\.projectnaptha\.com)\//.test(req.url))) {
+      e.respondWith(caches.match(req.url, {cacheName: OFFLINE_CACHE}).then(hit => hit || netOrLib(req, url) || fetch(req)));
+      return;
+    }
+    const r = netOrLib(req, url); if (r) e.respondWith(r);
     return;
   }
 

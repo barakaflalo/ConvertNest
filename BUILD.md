@@ -12,6 +12,45 @@ Live address: **https://convertnest-app.pages.dev** (Cloudflare Pages, reads thi
 - After deploying: open the installed app 4–5 times, then once in airplane mode.
   Settings → Help → "Check media engine" should say multi-thread on pages.dev.
 
+## 1.5.1 (Nov 2026) — burned-in subtitles + searchable PDF
+- **Burned-in subtitles:** auto transcription (Groq/Gemini) or the user's SRT → an editor (fix words/times, save SRT)
+  → burned on the device. Each caption is drawn by the browser on a transparent PNG (correct Hebrew/Arabic shaping
+  and direction; ffmpeg drawtext would print Hebrew backwards and needs font files), then ffmpeg overlays all PNGs as
+  one timed stream (concat demuxer: blank → caption → blank). Size, top/bottom, dark box or outline. Cancel in the
+  editor = nothing happens.
+- **Scanned PDF → searchable PDF:** the original pages are untouched (same images, ~+6% size); an invisible text layer
+  is laid over each scanned page. Pages that already have real text (≥80 characters) are skipped; a password-locked
+  file asks to remove the password first.
+  Lesson: Tesseract's own PDF layer draws RTL lines with a mirrored matrix — pdftotext, pdf.js and PDFium disagree
+  and give reversed Hebrew or reversed numbers ("2154" for 4512), so search fails. We keep only its invisible font and
+  write each word ourselves, left-to-right in visual order, stretched over the word's box. Verified with both
+  pdftotext and pdf.js: "חשבונית מס 4512 … 12/03/2026 … 2,340".
+- Option type `image` generalised to any file (`accept`, `icon`, labels) — used for the SRT file.
+- Brain: tuning 50/50 (one expectation updated: "כתוביות לסרטון שלי" now means the new subtitle tool), held-out 23/24,
+  new-tools held-out 14/15 (miss: "can't search words in the scanned contract" → OCR to text, a reasonable neighbour).
+
+## 1.5.0 (Nov 2026) — new tools, offline pack, OCR second pass
+- **New tools:** noise reduction (afftdn + high-pass; WAV stays WAV) · lock PDF with a password (qpdf-wasm, AES-256 R6,
+  lossless) · remove a PDF password you know · background removal for photos of **people** (MediaPipe selfie
+  segmentation, Apache-2.0, ~6MB, on the device; transparent PNG / colour / blur) · text from image with AI.
+  Passwords use a new option type `secret`: never saved in presets, history or backups.
+- **OCR:** reads the image as it is; only when Tesseract's confidence is under 80 it reads a 2× copy and keeps the
+  more confident result. Measured on rendered Hebrew receipts: never worse, tiny text 64% → 96%. (A fixed contrast
+  stretch/upscale was tried first and made clean images *worse* — dropped.) Weak results show a warning that points
+  to a sharper photo or the AI tool.
+- **Work without internet** (Settings): downloads ffmpeg, Tesseract + Hebrew/English data, qpdf and the segmentation
+  model into `convertnest-offline-v1` (~96MB with multi-thread, ~65MB without), only after a confirm showing the size;
+  asks for persistent storage. The SW keeps the list of those URLs in memory and answers only for them (or when the
+  device is offline) — on a normal online load ffmpeg is fetched exactly as before (COEP-sensitive). The page also
+  hands ffmpeg/Tesseract their core from this cache as blob URLs, so it works even if a worker request bypasses the SW.
+  Tesseract needs `#core.js` at the end of a blob corePath (otherwise it appends a file name).
+- **Time estimate** before media tools ("about 40 sec"), learned per tool on the device; known output size shown
+  where it is fixed (target-size tools); says when the 31MB engine will be downloaded first.
+- **Open with ConvertNest:** `file_handlers` + `launch_handler` in the manifest, `launchQueue` → Quick Convert.
+- Brain: new topics; "כמה עולה כרטיס טיסה" no longer opens a PDF tool. Tuning 50/50, held-out 23/24 (same miss as
+  1.4.1), new held-out set for the 1.5.0 tools 11/11.
+- Licenses: qpdf-wasm ISC (qpdf Apache-2.0), MediaPipe Apache-2.0. Rejected: @imgly/background-removal (AGPL/custom).
+
 ## 1.4.1 (Nov 2026) — lessons from requirements doc v84 applied back (four clusters, each tested alone)
 **1.3.2 · Robustness**
 - Android back button (mandatory requirement 1): one step back everywhere, top layer first

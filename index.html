@@ -413,6 +413,16 @@ kbd{background:var(--card-2);border:1px solid var(--line);border-radius:6px;padd
     </div>
   </div>
 
+  <div class="sec" id="offSec">
+    <h3 data-t="off_title">עבודה בלי אינטרנט</h3>
+    <div class="row"><div style="flex:1"><div class="rl" data-t="off_row">הורד את כל המנועים למכשיר</div><div class="rd" id="offStatus"></div></div></div>
+    <div class="row hidden" id="offProg" style="display:block"></div>
+    <div class="row" style="gap:8px">
+      <button class="cta ghost hidden" id="offRemove" style="flex:1;padding:12px" data-t="off_remove">מחק הורדה</button>
+      <button class="cta" id="offGet" style="flex:1;padding:12px" data-t="off_get">הורד</button>
+    </div>
+  </div>
+
   <div class="sec">
     <h3 data-t="set_data">נתונים</h3>
     <div class="row"><div class="rl" data-t="backup">גיבוי הגדרות (JSON)</div><div class="rspace"></div><button class="linkbtn" id="btnBackup" data-t="export">ייצא</button></div>
@@ -464,7 +474,7 @@ kbd{background:var(--card-2);border:1px solid var(--line);border-radius:6px;padd
 </script>
 <script>
 /* ---------- VERSION ---------- */
-const APP_VERSION = "1.4.1";
+const APP_VERSION = "1.5.1";
 const BACKUP_SCHEMA_VERSION = 2;
 
 /* ---------- STORAGE SHIM (localStorage + memory fallback) ---------- */
@@ -1007,6 +1017,31 @@ Object.assign(LANG.en,{"asst_btn": "Assistant", "asst_tool_found": "Opened: {t}"
 Object.assign(LANG.ru,{"asst_btn": "Помощник", "asst_tool_found": "Открыл: {t}", "asst_maybe": "Не уверен, что понял — может, одно из этого?", "asst_dont_know": "Пока не понял. Опишите, что у вас есть и что нужно получить, или выберите:", "asst_ask_home": "🪄 Не знаете, какой инструмент? Спросите меня", "asst_welcome": "Привет! Опишите своими словами, что нужно — «песня слишком тихая», «видео для WhatsApp», «объединить PDF» — и я открою нужный инструмент. Работает офлайн и без ключа.", "asst_chip_song": "Песня в видео", "asst_chip_whatsapp": "Видео для WhatsApp", "asst_chip_merge": "Объединить PDF", "asst_chip_privacy": "Мои файлы в безопасности?", "asst_app_desc": "ConvertNest — конвертер файлов, работающий полностью в браузере. Выберите лучший инструмент из списка, объясните одной фразой и откройте через appAction openTool. Не придумывайте инструменты."});
 Object.assign(LANG.es,{"asst_btn": "Asistente", "asst_tool_found": "Abrí: {t}", "asst_maybe": "No estoy seguro — ¿quizá uno de estos?", "asst_dont_know": "Aún no lo entendí. Describe qué tienes y qué quieres obtener, o elige uno:", "asst_ask_home": "🪄 ¿No sabes qué herramienta? Pregúntame", "asst_welcome": "¡Hola! Dime con tus palabras qué necesitas — \"la canción suena baja\", \"vídeo para WhatsApp\", \"unir dos PDF\" — y abriré la herramienta correcta. Funciona sin conexión y sin clave.", "asst_chip_song": "Canción a vídeo", "asst_chip_whatsapp": "Vídeo para WhatsApp", "asst_chip_merge": "Unir PDF", "asst_chip_privacy": "¿Mis archivos están seguros?", "asst_app_desc": "ConvertNest es un conversor que funciona completamente en el navegador. Elige la mejor herramienta de la lista, explícala en una frase y ábrela con appAction openTool. No inventes herramientas."});
 Object.assign(LANG.ar,{"asst_btn": "المساعد", "asst_tool_found": "فتحت: {t}", "asst_maybe": "لست متأكداً — ربما أحد هذه؟", "asst_dont_know": "لم أفهم بعد. صف ما لديك وما تريد، أو اختر:", "asst_ask_home": "🪄 لا تعرف أي أداة؟ اسألني", "asst_welcome": "مرحباً! أخبرني بكلماتك ماذا تحتاج — \"الأغنية هادئة جداً\"، \"فيديو لواتساب\"، \"دمج ملفي PDF\" — وسأفتح الأداة المناسبة. يعمل دون إنترنت ودون مفتاح.", "asst_chip_song": "أغنية إلى فيديو", "asst_chip_whatsapp": "فيديو لواتساب", "asst_chip_merge": "دمج PDF", "asst_chip_privacy": "هل ملفاتي آمنة؟", "asst_app_desc": "ConvertNest محوّل ملفات يعمل بالكامل في المتصفح. اختر أفضل أداة من القائمة واشرح بجملة وافتحها عبر appAction openTool. لا تخترع أدوات."});
+/* strings added in 1.5.0 */
+Object.assign(LANG.he,{est_few:"כמה שניות"});
+Object.assign(LANG.en,{est_few:"a few seconds"});
+Object.assign(LANG.ru,{est_few:"несколько секунд"});
+Object.assign(LANG.es,{est_few:"unos segundos"});
+Object.assign(LANG.ar,{est_few:"بضع ثوانٍ"});
+Object.assign(LANG.he,{"off_title": "עבודה בלי אינטרנט", "off_row": "הורד את כל המנועים למכשיר", "off_desc": "וידאו, אודיו, OCR, סיסמאות PDF והסרת רקע — גם בלי רשת. כ-{mb}MB, פעם אחת.", "off_ready": "✅ מוכן לעבודה בלי אינטרנט ({mb}MB במכשיר)", "off_partial": "הורדו {n} מתוך {t} — אפשר להשלים", "off_get": "הורד", "off_remove": "מחק הורדה", "off_confirm": "להוריד כ-{mb}MB עכשיו? מומלץ ב-Wi-Fi. הקבצים נשמרים רק במכשיר הזה.", "off_done": "הכל הורד — אפשר לעבוד גם בלי אינטרנט", "off_some_failed": "{n} קבצים לא ירדו — נסה שוב כשיש חיבור טוב", "off_remove_q": "למחוק את המנועים שהורדו? (אפשר להוריד שוב בכל רגע)", "off_removed": "ההורדה נמחקה", "err_offline_generic": "אין חיבור לאינטרנט כרגע", "est_time": "זמן משוער: {t}", "est_sec": "כ-{n} שניות", "est_min": "כ-{n} דק׳", "est_engine": "בפעם הראשונה יורד מנוע של כ-31MB", "est_engine_local": "המנוע כבר שמור במכשיר", "est_size": "גודל: {s}", "ocr_enhance": "שיפור תמונה לפני זיהוי", "ocr_weak": "הזיהוי נראה חלש (צילום מטושטש, כתב יד או רקע עמוס). נסה צילום חד וישר יותר, או את הכלי \"טקסט מתמונה עם בינה\".", "ai_ocr_prompt": "העתק את כל הטקסט שמופיע בתמונה בדיוק כפי שהוא, באותה שפה ובאותו סדר שורות. אל תתרגם, אל תסכם ואל תוסיף הסברים. אם אין טקסט — כתוב רק: (אין טקסט)", "denoise_strength": "עוצמת ניקוי", "denoise_light": "עדין", "denoise_medium": "רגיל", "denoise_strong": "חזק", "pdf_protect_note": "הסיסמה לא נשמרת בשום מקום — אם תשכח אותה, אי אפשר לפתוח את הקובץ.", "pdf_new_password": "סיסמה חדשה (4 תווים לפחות)", "err_pdf_password_wrong": "הסיסמה לא נכונה", "err_pdf_password_short": "הסיסמה קצרה מדי — לפחות 4 תווים", "bg_mode": "רקע חדש", "bg_transparent": "שקוף", "bg_color": "צבע", "bg_blur": "טשטוש", "bg_loading": "טוען מודל הסרת רקע (כ-6MB, פעם אחת)…", "bg_note": "מיועד לתמונות של אנשים (פורטרט, סלפי). על חפצים, חיות או נוף התוצאה לא תהיה טובה. הכל קורה במכשיר.", "err_segment": "הסרת הרקע לא הצליחה — נסה תמונה אחרת"});
+Object.assign(LANG.en,{"off_title": "Work without internet", "off_row": "Download all engines to this device", "off_desc": "Video, audio, OCR, PDF passwords and background removal — offline too. About {mb}MB, once.", "off_ready": "✅ Ready to work offline ({mb}MB on this device)", "off_partial": "{n} of {t} downloaded — you can finish it", "off_get": "Download", "off_remove": "Delete download", "off_confirm": "Download about {mb}MB now? Wi-Fi recommended. Files stay on this device only.", "off_done": "All downloaded — you can work offline", "off_some_failed": "{n} files did not download — try again on a good connection", "off_remove_q": "Delete the downloaded engines? (You can download them again any time)", "off_removed": "Download deleted", "err_offline_generic": "No internet connection right now", "est_time": "Estimated time: {t}", "est_sec": "about {n} sec", "est_min": "about {n} min", "est_engine": "first time downloads a ~31MB engine", "est_engine_local": "engine already on this device", "est_size": "size: {s}", "ocr_enhance": "Enhance image before reading", "ocr_weak": "The result looks weak (blurry photo, handwriting or busy background). Try a sharper, straighter photo, or the \"Text from image with AI\" tool.", "ai_ocr_prompt": "Copy all the text in the image exactly as written, in the same language and line order. Do not translate, summarize or add explanations. If there is no text, write only: (no text)", "denoise_strength": "Strength", "denoise_light": "Light", "denoise_medium": "Normal", "denoise_strong": "Strong", "pdf_protect_note": "The password is not stored anywhere — if you forget it, the file cannot be opened.", "pdf_new_password": "New password (at least 4 characters)", "err_pdf_password_wrong": "Wrong password", "err_pdf_password_short": "Password too short — at least 4 characters", "bg_mode": "New background", "bg_transparent": "Transparent", "bg_color": "Color", "bg_blur": "Blur", "bg_loading": "Loading the background-removal model (~6MB, once)…", "bg_note": "Made for photos of people (portraits, selfies). Objects, animals or landscapes won't come out well. Everything happens on your device.", "err_segment": "Background removal failed — try another photo"});
+Object.assign(LANG.ru,{"off_title": "Работа без интернета", "off_row": "Скачать все движки на устройство", "off_desc": "Видео, аудио, OCR, пароли PDF и удаление фона — и без сети. Около {mb} МБ, один раз.", "off_ready": "✅ Готово к работе офлайн ({mb} МБ на устройстве)", "off_partial": "Скачано {n} из {t} — можно докачать", "off_get": "Скачать", "off_remove": "Удалить загрузку", "off_confirm": "Скачать около {mb} МБ сейчас? Лучше по Wi-Fi. Файлы хранятся только на этом устройстве.", "off_done": "Всё скачано — можно работать офлайн", "off_some_failed": "{n} файлов не скачалось — попробуйте при хорошей связи", "off_remove_q": "Удалить скачанные движки? (Можно скачать снова в любой момент)", "off_removed": "Загрузка удалена", "err_offline_generic": "Сейчас нет интернета", "est_time": "Примерное время: {t}", "est_sec": "около {n} с", "est_min": "около {n} мин", "est_engine": "в первый раз скачивается движок ~31 МБ", "est_engine_local": "движок уже на устройстве", "est_size": "размер: {s}", "ocr_enhance": "Улучшить изображение перед распознаванием", "ocr_weak": "Результат выглядит слабым (размытое фото, рукопись или пёстрый фон). Попробуйте более чёткое фото или инструмент «Текст с картинки с ИИ».", "ai_ocr_prompt": "Перепиши весь текст на изображении точно как есть, на том же языке и в том же порядке строк. Не переводи, не сокращай и не добавляй пояснений. Если текста нет, напиши только: (нет текста)", "denoise_strength": "Сила", "denoise_light": "Мягко", "denoise_medium": "Обычно", "denoise_strong": "Сильно", "pdf_protect_note": "Пароль нигде не сохраняется — если забудете его, файл не откроется.", "pdf_new_password": "Новый пароль (не меньше 4 символов)", "err_pdf_password_wrong": "Неверный пароль", "err_pdf_password_short": "Пароль слишком короткий — не меньше 4 символов", "bg_mode": "Новый фон", "bg_transparent": "Прозрачный", "bg_color": "Цвет", "bg_blur": "Размытие", "bg_loading": "Загрузка модели удаления фона (~6 МБ, один раз)…", "bg_note": "Для фото людей (портреты, селфи). Предметы, животные и пейзажи получатся плохо. Всё происходит на устройстве.", "err_segment": "Не удалось удалить фон — попробуйте другое фото"});
+Object.assign(LANG.es,{"off_title": "Trabajar sin internet", "off_row": "Descargar todos los motores al dispositivo", "off_desc": "Vídeo, audio, OCR, contraseñas PDF y quitar fondo — también sin conexión. Unos {mb} MB, una vez.", "off_ready": "✅ Listo para trabajar sin conexión ({mb} MB en el dispositivo)", "off_partial": "{n} de {t} descargados — puedes completarlo", "off_get": "Descargar", "off_remove": "Borrar descarga", "off_confirm": "¿Descargar unos {mb} MB ahora? Mejor con Wi-Fi. Los archivos quedan solo en este dispositivo.", "off_done": "Todo descargado — puedes trabajar sin conexión", "off_some_failed": "{n} archivos no se descargaron — inténtalo con buena conexión", "off_remove_q": "¿Borrar los motores descargados? (Puedes volver a descargarlos cuando quieras)", "off_removed": "Descarga borrada", "err_offline_generic": "Ahora no hay conexión a internet", "est_time": "Tiempo estimado: {t}", "est_sec": "unos {n} s", "est_min": "unos {n} min", "est_engine": "la primera vez descarga un motor de ~31 MB", "est_engine_local": "el motor ya está en el dispositivo", "est_size": "tamaño: {s}", "ocr_enhance": "Mejorar la imagen antes de leer", "ocr_weak": "El resultado parece débil (foto borrosa, escritura a mano o fondo recargado). Prueba una foto más nítida o la herramienta «Texto de imagen con IA».", "ai_ocr_prompt": "Copia todo el texto de la imagen exactamente como está, en el mismo idioma y orden de líneas. No traduzcas, no resumas ni añadas explicaciones. Si no hay texto, escribe solo: (sin texto)", "denoise_strength": "Intensidad", "denoise_light": "Suave", "denoise_medium": "Normal", "denoise_strong": "Fuerte", "pdf_protect_note": "La contraseña no se guarda en ningún sitio — si la olvidas, el archivo no se podrá abrir.", "pdf_new_password": "Nueva contraseña (mínimo 4 caracteres)", "err_pdf_password_wrong": "Contraseña incorrecta", "err_pdf_password_short": "Contraseña demasiado corta — mínimo 4 caracteres", "bg_mode": "Fondo nuevo", "bg_transparent": "Transparente", "bg_color": "Color", "bg_blur": "Desenfoque", "bg_loading": "Cargando el modelo para quitar fondo (~6 MB, una vez)…", "bg_note": "Pensado para fotos de personas (retratos, selfis). Objetos, animales o paisajes no saldrán bien. Todo ocurre en tu dispositivo.", "err_segment": "No se pudo quitar el fondo — prueba otra foto"});
+Object.assign(LANG.ar,{"off_title": "العمل دون إنترنت", "off_row": "تنزيل كل المحركات إلى الجهاز", "off_desc": "الفيديو والصوت وOCR وكلمات مرور PDF وإزالة الخلفية — دون شبكة أيضاً. نحو {mb}MB، مرة واحدة.", "off_ready": "✅ جاهز للعمل دون إنترنت ({mb}MB على الجهاز)", "off_partial": "تم تنزيل {n} من {t} — يمكنك الإكمال", "off_get": "تنزيل", "off_remove": "حذف التنزيل", "off_confirm": "تنزيل نحو {mb}MB الآن؟ يُفضّل عبر Wi-Fi. الملفات تبقى على هذا الجهاز فقط.", "off_done": "تم تنزيل كل شيء — يمكنك العمل دون إنترنت", "off_some_failed": "لم يُنزَّل {n} ملفات — حاول مجدداً باتصال جيد", "off_remove_q": "حذف المحركات التي تم تنزيلها؟ (يمكن تنزيلها مجدداً في أي وقت)", "off_removed": "تم حذف التنزيل", "err_offline_generic": "لا يوجد اتصال بالإنترنت الآن", "est_time": "الوقت التقديري: {t}", "est_sec": "نحو {n} ثانية", "est_min": "نحو {n} دقيقة", "est_engine": "في المرة الأولى يُنزَّل محرك بحجم ~31MB", "est_engine_local": "المحرك موجود على الجهاز", "est_size": "الحجم: {s}", "ocr_enhance": "تحسين الصورة قبل القراءة", "ocr_weak": "النتيجة تبدو ضعيفة (صورة مشوشة أو خط يد أو خلفية مزدحمة). جرّب صورة أوضح، أو أداة «نص من صورة بالذكاء الاصطناعي».", "ai_ocr_prompt": "انسخ كل النص الموجود في الصورة كما هو تماماً، بنفس اللغة وترتيب الأسطر. لا تترجم ولا تلخّص ولا تضف شروحاً. إذا لم يوجد نص اكتب فقط: (لا يوجد نص)", "denoise_strength": "الشدة", "denoise_light": "خفيف", "denoise_medium": "عادي", "denoise_strong": "قوي", "pdf_protect_note": "كلمة المرور لا تُحفظ في أي مكان — إذا نسيتها فلن يُفتح الملف.", "pdf_new_password": "كلمة مرور جديدة (4 أحرف على الأقل)", "err_pdf_password_wrong": "كلمة المرور غير صحيحة", "err_pdf_password_short": "كلمة المرور قصيرة جداً — 4 أحرف على الأقل", "bg_mode": "خلفية جديدة", "bg_transparent": "شفافة", "bg_color": "لون", "bg_blur": "تمويه", "bg_loading": "جارٍ تحميل نموذج إزالة الخلفية (~6MB، مرة واحدة)…", "bg_note": "مخصص لصور الأشخاص (بورتريه، سيلفي). الأشياء والحيوانات والمناظر لن تخرج جيداً. كل شيء يحدث على جهازك.", "err_segment": "فشلت إزالة الخلفية — جرّب صورة أخرى"});
+Object.assign(CONVERTER_TEXT.en,{"remove_background": ["Remove background (people)", "Transparent, color or blur — for photos of people"], "image_ai_ocr": ["Text from image with AI", "Most accurate for Hebrew and handwriting"], "audio_denoise": ["Clean recording noise", "Removes hiss, hum and background noise"], "pdf_protect": ["Lock PDF with password", "AES-256 encryption without losing quality"], "pdf_unlock": ["Remove PDF password", "When you know the password — open file, same quality"]});
+Object.assign(CONVERTER_TEXT.ru,{"remove_background": ["Удалить фон (люди)", "Прозрачный, цвет или размытие — для фото людей"], "image_ai_ocr": ["Текст с картинки с ИИ", "Точнее всего для иврита и рукописи"], "audio_denoise": ["Очистить запись от шума", "Убирает шипение, гул и фоновый шум"], "pdf_protect": ["Защитить PDF паролем", "Шифрование AES-256 без потери качества"], "pdf_unlock": ["Снять пароль с PDF", "Если вы знаете пароль — открытый файл, то же качество"]});
+Object.assign(CONVERTER_TEXT.es,{"remove_background": ["Quitar fondo (personas)", "Transparente, color o desenfoque — para fotos de personas"], "image_ai_ocr": ["Texto de imagen con IA", "Lo más preciso para hebreo y escritura a mano"], "audio_denoise": ["Limpiar ruido de grabación", "Quita siseo, zumbido y ruido de fondo"], "pdf_protect": ["Proteger PDF con contraseña", "Cifrado AES-256 sin perder calidad"], "pdf_unlock": ["Quitar contraseña de PDF", "Si conoces la contraseña — archivo abierto, misma calidad"]});
+Object.assign(CONVERTER_TEXT.ar,{"remove_background": ["إزالة الخلفية (أشخاص)", "شفافة أو لون أو تمويه — لصور الأشخاص"], "image_ai_ocr": ["نص من صورة بالذكاء الاصطناعي", "الأدق للعبرية وخط اليد"], "audio_denoise": ["تنظيف ضوضاء التسجيل", "يزيل الهسهسة والطنين وضوضاء الخلفية"], "pdf_protect": ["قفل PDF بكلمة مرور", "تشفير AES-256 دون فقدان الجودة"], "pdf_unlock": ["إزالة كلمة مرور PDF", "عندما تعرف كلمة المرور — ملف مفتوح بنفس الجودة"]});
+/* strings added in 1.5.1 */
+Object.assign(LANG.he,{"sub_source": "מקור הכתוביות", "sub_src_ai": "תמלול אוטומטי (בינה)", "sub_src_srt": "קובץ SRT שלי", "sub_srt_file": "קובץ SRT", "sub_choose_srt": "בחר קובץ SRT", "sub_change_srt": "החלף קובץ", "sub_size": "גודל", "sub_s": "קטן", "sub_m": "בינוני", "sub_l": "גדול", "sub_pos": "מיקום", "sub_bottom": "למטה", "sub_top": "למעלה", "sub_style": "סגנון", "sub_box": "רקע כהה", "sub_outline": "קו מתאר", "sub_note": "תמלול אוטומטי צריך מפתח בינה (Groq או Gemini בחינם). לפני הצריבה נפתח עורך — אפשר לתקן מילים וזמנים. הצריבה עצמה קורית במכשיר.", "sub_edit_title": "בדוק ותקן את הכתוביות", "sub_edit_hint": "אפשר לתקן מילים, לחלק שורות או לשנות זמנים. כשזה נראה טוב — צרוב.", "sub_burn": "🔥 צרוב לסרטון", "sub_drawing": "מכין את הכתוביות…", "err_srt_needed": "בחר קובץ SRT או עבור לתמלול אוטומטי", "err_srt_empty": "לא נמצאו כתוביות תקינות בקובץ", "err_video_info": "לא הצלחתי לקרוא את מידות הסרטון — נסה להמיר אותו קודם ל-MP4", "searchable_note": "העמודים נשארים בדיוק כמו שהם (אותה איכות). מתווספת מתחתם שכבת טקסט שקופה, כך שאפשר לחפש, לסמן ולהעתיק. עמודים שכבר יש בהם טקסט מדולגים.", "err_pdf_encrypted_unlock": "הקובץ נעול בסיסמה — הסר את הסיסמה קודם (כלי \"הסרת סיסמה מ-PDF\") ואז נסה שוב", "err_pdf_already_text": "כבר אפשר לחפש במסמך הזה — יש בו טקסט אמיתי"});
+Object.assign(LANG.en,{"sub_source": "Subtitle source", "sub_src_ai": "Auto transcription (AI)", "sub_src_srt": "My SRT file", "sub_srt_file": "SRT file", "sub_choose_srt": "Choose SRT file", "sub_change_srt": "Replace file", "sub_size": "Size", "sub_s": "Small", "sub_m": "Medium", "sub_l": "Large", "sub_pos": "Position", "sub_bottom": "Bottom", "sub_top": "Top", "sub_style": "Style", "sub_box": "Dark box", "sub_outline": "Outline", "sub_note": "Auto transcription needs an AI key (Groq or Gemini, free). An editor opens before burning — fix words and times. The burning itself happens on your device.", "sub_edit_title": "Check and fix the subtitles", "sub_edit_hint": "Fix words, split lines or change times. When it looks right — burn.", "sub_burn": "🔥 Burn into video", "sub_drawing": "Preparing subtitles…", "err_srt_needed": "Choose an SRT file or switch to auto transcription", "err_srt_empty": "No valid subtitles found", "err_video_info": "Couldn't read the video size — convert it to MP4 first", "searchable_note": "Pages stay exactly as they are (same quality). An invisible text layer is added so you can search, select and copy. Pages that already have text are skipped.", "err_pdf_encrypted_unlock": "This file is password-locked — remove the password first (\"Remove PDF password\") and try again", "err_pdf_already_text": "This document is already searchable — it has real text"});
+Object.assign(LANG.ru,{"sub_source": "Источник субтитров", "sub_src_ai": "Автотранскрипция (ИИ)", "sub_src_srt": "Мой файл SRT", "sub_srt_file": "Файл SRT", "sub_choose_srt": "Выбрать файл SRT", "sub_change_srt": "Заменить файл", "sub_size": "Размер", "sub_s": "Мелкий", "sub_m": "Средний", "sub_l": "Крупный", "sub_pos": "Положение", "sub_bottom": "Снизу", "sub_top": "Сверху", "sub_style": "Стиль", "sub_box": "Тёмная плашка", "sub_outline": "Обводка", "sub_note": "Для автотранскрипции нужен ключ ИИ (Groq или Gemini, бесплатно). Перед вшиванием откроется редактор — можно исправить слова и время. Вшивание происходит на устройстве.", "sub_edit_title": "Проверьте и исправьте субтитры", "sub_edit_hint": "Исправьте слова, разбейте строки или поменяйте время. Когда всё верно — вшивайте.", "sub_burn": "🔥 Вшить в видео", "sub_drawing": "Готовлю субтитры…", "err_srt_needed": "Выберите файл SRT или включите автотранскрипцию", "err_srt_empty": "Корректные субтитры не найдены", "err_video_info": "Не удалось прочитать размер видео — сначала конвертируйте в MP4", "searchable_note": "Страницы остаются как есть (то же качество). Добавляется невидимый текстовый слой — можно искать, выделять и копировать. Страницы с текстом пропускаются.", "err_pdf_encrypted_unlock": "Файл защищён паролем — сначала снимите пароль («Снять пароль с PDF»)", "err_pdf_already_text": "В этом документе уже можно искать — в нём есть текст"});
+Object.assign(LANG.es,{"sub_source": "Origen de subtítulos", "sub_src_ai": "Transcripción automática (IA)", "sub_src_srt": "Mi archivo SRT", "sub_srt_file": "Archivo SRT", "sub_choose_srt": "Elegir archivo SRT", "sub_change_srt": "Cambiar archivo", "sub_size": "Tamaño", "sub_s": "Pequeño", "sub_m": "Mediano", "sub_l": "Grande", "sub_pos": "Posición", "sub_bottom": "Abajo", "sub_top": "Arriba", "sub_style": "Estilo", "sub_box": "Fondo oscuro", "sub_outline": "Contorno", "sub_note": "La transcripción automática necesita una clave de IA (Groq o Gemini, gratis). Antes de incrustar se abre un editor para corregir palabras y tiempos. La incrustación ocurre en tu dispositivo.", "sub_edit_title": "Revisa y corrige los subtítulos", "sub_edit_hint": "Corrige palabras, divide líneas o cambia tiempos. Cuando esté bien — incrusta.", "sub_burn": "🔥 Incrustar en el vídeo", "sub_drawing": "Preparando subtítulos…", "err_srt_needed": "Elige un archivo SRT o usa la transcripción automática", "err_srt_empty": "No se encontraron subtítulos válidos", "err_video_info": "No se pudo leer el tamaño del vídeo — conviértelo primero a MP4", "searchable_note": "Las páginas quedan exactamente igual (misma calidad). Se añade una capa de texto invisible para buscar, seleccionar y copiar. Las páginas que ya tienen texto se omiten.", "err_pdf_encrypted_unlock": "El archivo tiene contraseña — quítala primero («Quitar contraseña de PDF»)", "err_pdf_already_text": "Este documento ya permite buscar — tiene texto real"});
+Object.assign(LANG.ar,{"sub_source": "مصدر الترجمة", "sub_src_ai": "تفريغ تلقائي (ذكاء اصطناعي)", "sub_src_srt": "ملف SRT خاص بي", "sub_srt_file": "ملف SRT", "sub_choose_srt": "اختر ملف SRT", "sub_change_srt": "استبدال الملف", "sub_size": "الحجم", "sub_s": "صغير", "sub_m": "متوسط", "sub_l": "كبير", "sub_pos": "الموضع", "sub_bottom": "أسفل", "sub_top": "أعلى", "sub_style": "النمط", "sub_box": "خلفية داكنة", "sub_outline": "حدود", "sub_note": "التفريغ التلقائي يحتاج مفتاح ذكاء اصطناعي (Groq أو Gemini مجاناً). قبل الحرق يُفتح محرر لتصحيح الكلمات والأوقات. الحرق نفسه يتم على جهازك.", "sub_edit_title": "راجع الترجمة وصحّحها", "sub_edit_hint": "صحّح الكلمات أو قسّم الأسطر أو غيّر الأوقات. عندما تبدو جيدة — احرقها.", "sub_burn": "🔥 حرق في الفيديو", "sub_drawing": "جارٍ تجهيز الترجمة…", "err_srt_needed": "اختر ملف SRT أو استخدم التفريغ التلقائي", "err_srt_empty": "لم يتم العثور على ترجمة صالحة", "err_video_info": "تعذّرت قراءة أبعاد الفيديو — حوّله إلى MP4 أولاً", "searchable_note": "تبقى الصفحات كما هي تماماً (نفس الجودة). تُضاف طبقة نص غير مرئية للبحث والتحديد والنسخ. الصفحات التي تحتوي نصاً يتم تخطيها.", "err_pdf_encrypted_unlock": "الملف مقفل بكلمة مرور — أزلها أولاً («إزالة كلمة مرور PDF»)", "err_pdf_already_text": "هذا المستند قابل للبحث بالفعل — فيه نص حقيقي"});
+Object.assign(CONVERTER_TEXT.en,{"video_subtitles": ["Burned-in subtitles", "Auto transcription or SRT — edit, then burn; correct Hebrew"], "pdf_searchable": ["Scanned PDF → searchable PDF", "Same document, now you can search and copy"]});
+Object.assign(CONVERTER_TEXT.ru,{"video_subtitles": ["Вшитые субтитры", "Автотранскрипция или SRT — правка и вшивание"], "pdf_searchable": ["Скан PDF → PDF с поиском", "Тот же документ, теперь с поиском и копированием"]});
+Object.assign(CONVERTER_TEXT.es,{"video_subtitles": ["Subtítulos incrustados", "Transcripción automática o SRT — edita e incrusta"], "pdf_searchable": ["PDF escaneado → PDF con búsqueda", "El mismo documento, ahora con búsqueda y copia"]});
+Object.assign(CONVERTER_TEXT.ar,{"video_subtitles": ["ترجمة محروقة في الفيديو", "تفريغ تلقائي أو SRT — حرّر ثم احرق"], "pdf_searchable": ["PDF ممسوح → PDF قابل للبحث", "نفس المستند، والآن يمكن البحث والنسخ"]});
 /* RTL arrows: in a right-to-left line "תמונה → JPG" is read backwards. When the
    nearest strong letter on either side of the arrow is Hebrew/Arabic, use ← instead.
    A run that is Latin on both sides ("HEIC → JPG") stays as is (it renders LTR). */
@@ -1118,6 +1153,7 @@ function show(id,opts={}){
   if(!opts.keepScroll) window.scrollTo(0,0);
   if(exitArm){ clearTimeout(exitArm); exitArm=0; }
   updateBackLabels(); syncHistory();
+  if(id==='settings'&&typeof bindOffline==='function'){ try{ bindOffline(); renderOffline(); }catch(e){} }
 }
 function backTarget(id){ const t=NAV.from[id]; return t&&t!==id&&document.getElementById(t)?t:'home'; }
 function screenName(id){
@@ -1293,6 +1329,9 @@ async function loadFFmpeg(onStatus){
         try{
           const cfg={ classWorkerURL, coreURL:base+'/ffmpeg-core.js', wasmURL:base+'/ffmpeg-core.wasm' };
           if(useMt) cfg.workerURL=base+'/ffmpeg-core.worker.js';
+          const oc=await offlineBlobURL(base+'/ffmpeg-core.js','text/javascript');
+          if(oc){ const ow=await offlineBlobURL(base+'/ffmpeg-core.wasm','application/wasm'); const ok=useMt?await offlineBlobURL(base+'/ffmpeg-core.worker.js','text/javascript'):true;
+            if(ow&&ok){ cfg.coreURL=oc; cfg.wasmURL=ow; if(useMt) cfg.workerURL=ok; } }
           await ff.load(cfg); return;
         }catch(e){ err=e; }
       }
@@ -1308,6 +1347,74 @@ async function loadFFmpeg(onStatus){
   return FF.loading;
 }
 /* run an ffmpeg command. files=[{name,data(Uint8Array)}], returns Uint8Array of outName */
+/* ---------- Offline pack (part פ״ב §2): big engines saved once, on request, into their own cache.
+   The Service Worker serves them first; the page also hands ffmpeg its core from this cache as blob URLs,
+   so it works even where a worker request is not seen by the SW. Never downloaded without asking. */
+const OFFLINE_CACHE='convertnest-offline-v1';
+function offlineMT(){ return typeof window.crossOriginIsolated!=='undefined'&&window.crossOriginIsolated===true&&typeof SharedArrayBuffer!=='undefined'; }
+function offlineItems(){
+  const ff=`https://unpkg.com/@ffmpeg/ffmpeg@${FF_VER}/dist/umd`, st=ffCoreBases(false)[0], mt=ffCoreBases(true)[0];
+  const tj='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist', tc='https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.0.0', td='https://tessdata.projectnaptha.com/4.0.0';
+  const q='https://cdn.jsdelivr.net/npm/@neslinesli93/qpdf-wasm@0.3.1/dist', ms=`https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@${SELFIE_VER}`;
+  const L=[
+    [ff+'/ffmpeg.js',.05],[ff+'/814.ffmpeg.js',.01],[st+'/ffmpeg-core.js',.12],[st+'/ffmpeg-core.wasm',30.7],
+    [tj+'/tesseract.min.js',.07],[tj+'/worker.min.js',.12],[tc+'/tesseract-core-simd-lstm.wasm.js',3.8],[tc+'/tesseract-core-lstm.wasm.js',3.7],
+    [td+'/heb.traineddata.gz',2.1],[td+'/eng.traineddata.gz',10.4],
+    [q+'/qpdf.js',.04],[q+'/qpdf.wasm',1.3],
+    [ms+'/selfie_segmentation.js',.05],[ms+'/selfie_segmentation.tflite',.25],[ms+'/selfie_segmentation.binarypb',.01],
+    [ms+'/selfie_segmentation_solution_simd_wasm_bin.js',.28],[ms+'/selfie_segmentation_solution_simd_wasm_bin.wasm',5.7],[ms+'/selfie_segmentation_solution_simd_wasm_bin.data',.01],
+    [ms+'/selfie_segmentation_solution_wasm_bin.js',.28],[ms+'/selfie_segmentation_solution_wasm_bin.wasm',5.6]
+  ];
+  if(offlineMT()) L.push([mt+'/ffmpeg-core.js',.12],[mt+'/ffmpeg-core.wasm',31.1],[mt+'/ffmpeg-core.worker.js',.01]);
+  return L.map(([url,mb])=>({url,mb}));
+}
+/* the same file on the other CDN (golden rule: two CDNs) */
+function altCdn(url){ return url.startsWith('https://unpkg.com/')?url.replace('https://unpkg.com/','https://cdn.jsdelivr.net/npm/').replace('tesseract.js-core@5.0.0','tesseract.js-core@v5.0.0')
+  : url.startsWith('https://cdn.jsdelivr.net/npm/')?url.replace('https://cdn.jsdelivr.net/npm/','https://unpkg.com/').replace('tesseract.js-core@v5.0.0','tesseract.js-core@5.0.0'):null; }
+async function offlineHit(url){ try{ if(!('caches' in window)||!(await caches.has(OFFLINE_CACHE))) return null; return (await caches.match(url,{cacheName:OFFLINE_CACHE}))||null; }catch(e){ return null; } }
+async function offlineBlobURL(url,mime){ const r=await offlineHit(url); if(!r) return null; return URL.createObjectURL(new Blob([await r.arrayBuffer()],{type:mime})); }
+async function offlineStatus(){
+  const items=offlineItems(); let have=0,mb=0; try{ if(!(await caches.has(OFFLINE_CACHE))) throw 0; const c=await caches.open(OFFLINE_CACHE); for(const it of items){ if(await c.match(it.url)){ have++; mb+=it.mb; } } }catch(e){}
+  return {have,total:items.length,mb,need:items.reduce((n,i)=>n+i.mb,0)};
+}
+async function offlineDownload(onP){
+  const items=offlineItems(), c=await caches.open(OFFLINE_CACHE); const total=items.reduce((n,i)=>n+i.mb,0); let done=0, failed=0;
+  try{ if(navigator.storage&&navigator.storage.persist) await navigator.storage.persist(); }catch(e){}
+  for(const it of items){
+    checkConversionCancelled();
+    if(!(await c.match(it.url))){
+      let ok=false;
+      for(const u of [it.url,altCdn(it.url)].filter(Boolean)){ try{ const r=await fetch(u,{cache:'no-store'}); if(r.ok){ await c.put(it.url,new Response(await r.blob(),{headers:{'Content-Type':r.headers.get('Content-Type')||'application/octet-stream'}})); ok=true; break; } }catch(e){} }
+      if(!ok) failed++;
+    }
+    done+=it.mb; onP&&onP(Math.round(done/total*100));
+  }
+  // small libraries go through their normal loaders → the SW keeps them in its library cache
+  offlineNotifySW();
+  await Promise.allSettled([LIB.jspdf(),LIB.pdfjs(),LIB.xlsx(),LIB.mammoth(),LIB.heic(),LIB.yaml(),LIB.qr(),LIB.zip(),LIB.marked(),LIB.pdflib(),LIB.zxing()].map(p=>Promise.resolve(p).catch(()=>{})));
+  return {failed};
+}
+function offlineNotifySW(){ try{ navigator.serviceWorker&&navigator.serviceWorker.controller&&navigator.serviceWorker.controller.postMessage({type:'offline-updated'}); }catch(e){} }
+async function offlineRemove(){ try{ await caches.delete(OFFLINE_CACHE); }catch(e){} offlineNotifySW(); }
+async function renderOffline(){
+  const stEl=$('#offStatus'); if(!stEl) return; const s=await offlineStatus();
+  const ready=s.have===s.total;
+  stEl.textContent=ready?T('off_ready').replace('{mb}',Math.round(s.mb)):(s.have?T('off_partial').replace('{n}',s.have).replace('{t}',s.total):T('off_desc').replace('{mb}',Math.round(s.need)));
+  $('#offRemove').classList.toggle('hidden',!s.have); $('#offGet').classList.toggle('hidden',ready);
+}
+function bindOffline(){
+  const g=$('#offGet'); if(!g||g._b) return; g._b=1;
+  g.onclick=async()=>{ const s=await offlineStatus();
+    if(navigator.onLine===false){ toast(T('err_offline_generic'),true); return; }
+    confirmDo(T('off_confirm').replace('{mb}',Math.round(s.need-s.mb)),async()=>{
+      const pr=$('#offProg'); pr.classList.remove('hidden'); g.disabled=true;
+      try{ const r=await offlineDownload(p=>{ pr.textContent=T('downloading_engine')+' '+p+'%'; });
+        toast(r.failed?T('off_some_failed').replace('{n}',r.failed):T('off_done'),!!r.failed); }
+      catch(e){ toast(friendlyError(e),true); }
+      finally{ g.disabled=false; pr.classList.add('hidden'); renderOffline(); }
+    }); };
+  $('#offRemove').onclick=()=>confirmDo(T('off_remove_q'),async()=>{ await offlineRemove(); renderOffline(); toast(T('off_removed')); },true);
+}
 async function runFFmpeg(files, args, outName, onProgress){
   const ff = await loadFFmpeg(onProgress);
   FF._pcb = onProgress ? (p)=>onProgress(T('converting'),p) : null;
@@ -1500,6 +1607,20 @@ async function videoThumbnail(file,time,onProgress){
 LIB.zip=()=>loadScript([...cdnjs('jszip','3.10.1','jszip.min.js'),...cdn('jszip','3.10.1','dist/jszip.min.js')],()=>window.JSZip);
 LIB.marked=()=>loadScript([...cdnjs('marked','12.0.2','marked.min.js'),...cdn('marked','12.0.2','marked.min.js')],()=>window.marked);
 LIB.pdflib=()=>loadScript([...cdn('pdf-lib','1.17.1','dist/pdf-lib.min.js'),...cdnjs('pdf-lib','1.17.1','pdf-lib.min.js')],()=>window.PDFLib);
+/* qpdf.js declares a global `var Module` (Emscripten). Load it inside a function wrapper so it can't clash with other libraries. */
+LIB.qpdf=async()=>{ if(LIB._qpdf) return LIB._qpdf; let last;
+  for(const b of cdn('@neslinesli93/qpdf-wasm','0.3.1','dist').reverse()){
+    try{ const r=await fetch(b+'/qpdf.js'); if(!r.ok) throw new Error('qpdf '+r.status); const src=await r.text();
+      const url=URL.createObjectURL(new Blob(['(function(){'+src+'\n;window.__cnQpdf=Module;})();'],{type:'text/javascript'}));
+      await new Promise((res,rej)=>{ const sc=el('script'); sc.src=url; sc.onload=res; sc.onerror=()=>rej(new Error('qpdf script')); document.head.appendChild(sc); });
+      URL.revokeObjectURL(url); if(typeof window.__cnQpdf!=='function') throw new Error('qpdf global');
+      LIB._qpdf={create:window.__cnQpdf,wasm:b+'/qpdf.wasm'}; return LIB._qpdf; }catch(e){ last=e; } }
+  throw last||new Error('QPDF_LOAD'); };
+const SELFIE_VER='0.1.1675465747';
+LIB.selfie=async()=>{ if(window.SelfieSegmentation) return LIB._selfieBase;
+  const bases=cdn('@mediapipe/selfie_segmentation',SELFIE_VER,'').map(u=>u.replace(/\/$/,'')).reverse();
+  await loadScript(bases.map(b=>b+'/selfie_segmentation.js'),()=>window.SelfieSegmentation);
+  LIB._selfieBase=bases[0]; return LIB._selfieBase; };
 LIB.zxing=()=>loadScript([...cdn('@zxing/library','0.21.3','umd/index.min.js'),...cdnjs('zxing-library','0.21.3','umd/index.min.js')],()=>window.ZXing);
 
 const OCR_LANGS={eng:'eng',heb:'heb','heb+eng':['heb','eng']};
@@ -1520,6 +1641,10 @@ async function createOcrWorker(language,onProgress){
   const bases=[['https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js','https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.0.0'],
                ['https://unpkg.com/tesseract.js@5.1.1/dist/worker.min.js','https://unpkg.com/tesseract.js-core@5.0.0']];
   let lastErr=null;
+  const simd=(()=>{ try{ return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11])); }catch(e){ return false; } })();
+  const ow=await offlineBlobURL(bases[0][0],'text/javascript'), oc=ow&&await offlineBlobURL(bases[0][1]+'/tesseract-core'+(simd?'-simd':'')+'-lstm.wasm.js','text/javascript');
+  // '#core.js': Tesseract uses corePath as a file only when it ends with "js" (otherwise it appends a file name)
+  if(ow&&oc) bases.unshift([ow,oc+'#core.js']);
   for(const [workerPath,corePath] of bases){ try{ worker=await Tesseract.createWorker(OCR_LANGS[language]||'heb+eng',1,{
     logger, workerPath, corePath,
     langPath:'https://tessdata.projectnaptha.com/4.0.0'
@@ -1528,7 +1653,7 @@ async function createOcrWorker(language,onProgress){
   if(cv.cancelRequested){ await worker.terminate(); throw new Error('CONVERSION_CANCELLED'); }
   return worker;
 }
-function ocrRecognize(worker,input){
+function ocrRecognize(worker,input,opts,output){
   return new Promise((resolve,reject)=>{
     let settled=false;
     const finish=(fn,value)=>{if(settled)return;settled=true;clearInterval(cancelPoll);fn(value);};
@@ -1537,21 +1662,43 @@ function ocrRecognize(worker,input){
       Promise.resolve(worker.terminate()).catch(()=>{});
       finish(reject,new Error('CONVERSION_CANCELLED'));
     },100);
-    worker.recognize(input).then(value=>finish(resolve,value)).catch(error=>finish(reject,error));
+    worker.recognize(input,opts||{},output||{text:true}).then(value=>finish(resolve,value)).catch(error=>finish(reject,error));
   });
 }
-async function ocrImage(file,language,onProgress){
+/* OCR second pass (measured on Hebrew receipts: a fixed contrast stretch or a fixed upscale HURT clean images,
+   up to −14%). So: read the image as it is; only if Tesseract is unsure (confidence < 80) read a 2× enlarged copy
+   and keep whichever result Tesseract is more confident about. Clean images cost nothing extra. */
+async function ocrUpscale(src){
+  let w,h,img=src; if(!(src instanceof HTMLCanvasElement)){ img=await loadImageEl(src); w=img.naturalWidth; h=img.naturalHeight; } else { w=src.width; h=src.height; }
+  const k=Math.max(w,h)<2500?2:Math.max(1,4000/Math.max(w,h)); if(k<=1.05) return null;
+  const c=el('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,c.width,c.height); x.imageSmoothingQuality='high'; x.drawImage(img,0,0,c.width,c.height); return c;
+}
+async function ocrBest(worker,input,enhance,opts,output){
+  const r1=await ocrRecognize(worker,input,opts,output); checkConversionCancelled(); if(r1&&input&&input.width) r1.__w=input.width;
+  const c1=Number(r1?.data?.confidence)||0; if(!enhance||c1>=80) return r1;
+  const up=await ocrUpscale(input); if(!up) return r1;
+  const r2=await ocrRecognize(worker,up,opts,output); if(r2) r2.__w=up.width; up.width=up.height=1; checkConversionCancelled();
+  return (Number(r2?.data?.confidence)||0)>c1?r2:r1;
+}
+/* Weak result? Low Tesseract confidence or text that is mostly not words → suggest a sharper photo or AI OCR. */
+function ocrQuality(r){
+  const text=String(r?.data?.text||''), conf=Number(r?.data?.confidence);
+  const toks=text.split(/\s+/).filter(Boolean); const words=toks.filter(t=>/^[\u0590-\u05FF"'׳״-]{2,}[.,:;!?)]*$|^[A-Za-z'-]{2,}[.,:;!?)]*$|^[(]?\d[\d.,:/-]*[)%]?$/.test(t)).length;
+  const ratio=toks.length?words/toks.length:0;
+  return {conf:Number.isFinite(conf)?conf:null, ratio, weak:(Number.isFinite(conf)&&conf<60)||(toks.length>=4&&ratio<0.55)};
+}
+async function ocrImage(file,language,onProgress,enhance=true){
   let worker;
   try{
     worker=await createOcrWorker(language,onProgress);
     if(/heic|heif/i.test(file.type)||/\.hei[cf]$/i.test(file.name)) file=await imageConvert(file,{to:'image/png'});
-    const r=await ocrRecognize(worker,file);
-    checkConversionCancelled(); return String(r?.data?.text||'').trim();
+    const r=await ocrBest(worker,file,enhance);
+    checkConversionCancelled(); cv.lastOcrQuality=ocrQuality(r); return String(r?.data?.text||'').trim();
   }catch(e){ if(cv.cancelRequested)throw new Error('CONVERSION_CANCELLED'); throw e; }
   finally{ if(worker)try{await worker.terminate();}catch(e){} }
 }
-async function ocrPdf(file,language,onProgress){
-  const doc=await openPdfJs(file); await assertPdfTextPermission(doc); let worker,out='';
+async function ocrPdf(file,language,onProgress,enhance=true){
+  const doc=await openPdfJs(file); await assertPdfTextPermission(doc); let worker,out='', weak=0;
   try{
     worker=await createOcrWorker(language,(label)=>onProgress&&onProgress(label,null));
     for(let i=1;i<=doc.numPages;i++){
@@ -1561,7 +1708,8 @@ async function ocrPdf(file,language,onProgress){
         const ctx=canvas.getContext('2d'); if(!ctx)throw new Error('CANVAS_UNAVAILABLE');
         onProgress&&onProgress(T('progress_page')+' '+i+'/'+doc.numPages,Math.round((i-1)/doc.numPages*100));
         await pg.render({canvasContext:ctx,viewport:vp}).promise; checkConversionCancelled();
-        const r=await ocrRecognize(worker,canvas); checkConversionCancelled();
+        const r=await ocrBest(worker,canvas,enhance); checkConversionCancelled();
+        if(ocrQuality(r).weak) weak++;
         out+=String(r?.data?.text||'').trim()+(i<doc.numPages?'\n\n':'');
         onProgress&&onProgress(T('progress_page')+' '+i+'/'+doc.numPages,Math.round(i/doc.numPages*100));
       }finally{
@@ -1569,6 +1717,7 @@ async function ocrPdf(file,language,onProgress){
         try{pg.cleanup();}catch(e){}
       }
     }
+    cv.lastOcrQuality={weak:weak>0&&weak>=doc.numPages/2};
     return out.trim();
   }catch(e){ if(cv.cancelRequested)throw new Error('CONVERSION_CANCELLED'); throw e; }
   finally{
@@ -1577,6 +1726,62 @@ async function ocrPdf(file,language,onProgress){
   }
 }
 
+/* Searchable PDF (part פ״ב §4): the ORIGINAL pages stay untouched (same quality and size); Tesseract makes an
+   invisible text layer per page (pdfTextOnly) and pdf-lib lays it exactly over the page. Rendered with rotation 0
+   so the layer lines up with the page's own coordinate space; /Rotate is kept as it was. */
+async function pdfSearchable(file,language,onProgress){
+  const doc=await openPdfJs(file); await assertPdfTextPermission(doc);
+  if(PDF_SESSION_PASSWORDS.get(file)){ try{ await doc.destroy(); }catch(e){} throw new Error('PDF_ENCRYPTED_UNLOCK'); }
+  const PDFLib=(await LIB.pdflib(), window.PDFLib);
+  let out; try{ out=await PDFLib.PDFDocument.load(new Uint8Array(await file.arrayBuffer())); }catch(e){ try{ await doc.destroy(); }catch(x){} throw /encrypt/i.test(String(e&&e.message))?new Error('PDF_ENCRYPTED_UNLOCK'):e; }
+  let worker, already=0;
+  try{
+    worker=await createOcrWorker(language,(label)=>onProgress&&onProgress(label,null));
+    const pages=out.getPages();
+    for(let i=1;i<=doc.numPages;i++){
+      checkConversionCancelled(); const pg=await doc.getPage(i); let canvas=null;
+      try{
+        const tc=await pg.getTextContent(); if(tc.items.map(t=>String(t.str||'')).join('').replace(/\s+/g,'').length>=80){ already++; continue; } // page already has real text
+        let vp=pg.getViewport({scale:2,rotation:0}); const px=vp.width*vp.height; if(px>10000000) vp=pg.getViewport({scale:2*Math.sqrt(10000000/px),rotation:0});
+        canvas=el('canvas'); canvas.width=Math.ceil(vp.width); canvas.height=Math.ceil(vp.height);
+        const ctx=canvas.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,canvas.width,canvas.height);
+        onProgress&&onProgress(T('progress_page')+' '+i+'/'+doc.numPages,Math.round((i-1)/doc.numPages*100));
+        await pg.render({canvasContext:ctx,viewport:vp}).promise; checkConversionCancelled();
+        const r=await ocrBest(worker,canvas,true,{pdfTitle:'ConvertNest',pdfTextOnly:true},{pdf:true,text:true,blocks:true});
+        const bytes=r&&r.data&&r.data.pdf; if(!bytes||!String(r.data.text||'').trim()) continue;
+        const layerDoc=await PDFLib.PDFDocument.load(new Uint8Array(bytes));
+        if(!writeTextLayer(layerDoc,PDFLib,ocrWords(r),r.__w||canvas.width)) continue;
+        const [layer]=await out.embedPdf(layerDoc,[0]);
+        const page=pages[i-1], box=page.getCropBox();
+        page.drawPage(layer,{x:box.x,y:box.y,width:box.width,height:box.height});
+      }finally{ if(canvas)canvas.width=canvas.height=1; try{pg.cleanup();}catch(e){} }
+      onProgress&&onProgress(T('progress_page')+' '+i+'/'+doc.numPages,Math.round(i/doc.numPages*100));
+    }
+  }catch(e){ if(cv.cancelRequested)throw new Error('CONVERSION_CANCELLED'); throw e; }
+  finally{ if(worker)try{await worker.terminate();}catch(e){} try{await doc.destroy();}catch(e){} }
+  if(already===doc.numPages) throw new Error('PDF_ALREADY_TEXT');
+  return new Blob([await out.save({useObjectStreams:true})],{type:'application/pdf'});
+}
+/* Text layer, written by us (part פ״ב §4). Tesseract's own layer draws RTL lines with a mirrored matrix — pdftotext,
+   pdf.js and PDFium then disagree (Hebrew or numbers come out reversed, search fails). So we keep only Tesseract's
+   invisible font (GlyphLessFont: CID = Unicode, width 500) and write each word ourselves the standard way:
+   left-to-right in VISUAL order (Hebrew words reversed, numbers/Latin as is), stretched (Tz) over the word's box. */
+function writeTextLayer(layerDoc,PDFLib,words,imgW){
+  const {PDFName,PDFDict}=PDFLib; const ctx=layerDoc.context, page=layerDoc.getPage(0), node=page.node;
+  const fonts=node.Resources()&&node.Resources().lookup(PDFName.of('Font'),PDFDict); const fname=fonts&&fonts.keys()[0]; if(!fname) return false;
+  const {width:pw,height:ph}=page.getSize(), k=pw/imgW; let cs='BT\n3 Tr\n', n=0;
+  for(const w of words){
+    const t=String(w.text||'').trim(); if(!t||!w.bbox) continue; const {x0,y0,x1,y1}=w.bbox;
+    let ch=[...t].filter(c=>c.codePointAt(0)<=0xFFFF); if(!ch.length) continue; if(hasRTLText(t)) ch=ch.reverse();
+    const h=Math.max(1,(y1-y0)*k), wd=Math.max(1,(x1-x0)*k), tz=wd/(ch.length*h*0.5)*100;
+    const hex=ch.map(c=>c.codePointAt(0).toString(16).padStart(4,'0')).join('').toUpperCase();
+    cs+=`${fname.toString()} ${h.toFixed(2)} Tf ${tz.toFixed(2)} Tz 1 0 0 1 ${(x0*k).toFixed(2)} ${(ph-y1*k+h*0.18).toFixed(2)} Tm <${hex}> Tj\n`; n++;
+  }
+  cs+='ET\n'; if(!n) return false;
+  const bytes=new Uint8Array(cs.length); for(let i=0;i<cs.length;i++) bytes[i]=cs.charCodeAt(i)&255;
+  node.set(PDFName.of('Contents'),ctx.register(ctx.flateStream(bytes))); return true;
+}
+function ocrWords(r){ const out=[]; for(const b of (r&&r.data&&r.data.blocks)||[]) for(const p of b.paragraphs||[]) for(const l of p.lines||[]) for(const w of l.words||[]) out.push(w); return out; }
 function safePdfViewport(page,preferredScale=2,maxPixels=12000000){
   let scale=preferredScale;
   let vp=page.getViewport({scale});
@@ -1983,6 +2188,124 @@ async function tagAudio(file,o,onProgress){
   return new Blob([out],{type:'audio/mpeg'});
 }
 
+/* Noise reduction: FFT denoiser + gentle high-pass (removes hum/rumble). Keeps WAV as WAV, otherwise MP3. */
+async function denoiseAudio(file,strength,onProgress){
+  const nf={light:-20,medium:-25,strong:-32}[strength]||-25;
+  const keepWav=/\.wav$/i.test(file.name||'')||/wav/.test(file.type||''); const outExt=keepWav?'wav':'mp3';
+  return {blob:await mediaConvert(file,outExt,['-vn','-af',`highpass=f=70,afftdn=nf=${nf}:tn=1`,...(keepWav?[]:['-c:a','libmp3lame','-b:a','192k'])],onProgress),ext:outExt};
+}
+/* PDF passwords with qpdf (lossless — text, links and quality stay). Exit code 3 = warnings, output is fine. */
+async function runQpdf(input,args){
+  const {create,wasm}=await LIB.qpdf(); const errs=[];
+  const q=await create({locateFile:()=>wasm,noInitialRun:true,print:m=>errs.push(String(m)),printErr:m=>errs.push(String(m))});
+  q.FS.writeFile('/in.pdf',input); let rc;
+  try{ rc=q.callMain(args); }catch(e){ rc=(e&&typeof e.status==='number')?e.status:1; }
+  const log=errs.join(' ');
+  if(/invalid password|password incorrect|incorrect password/i.test(log)||(args.some(a=>String(a).startsWith('--password='))&&rc===2&&!log)) throw new Error('PDF_PASSWORD_WRONG');
+  if(rc!==0&&rc!==3) throw new Error('QPDF_FAIL: '+log.slice(0,140));
+  return q.FS.readFile('/out.pdf');
+}
+async function pdfProtect(file,pw){
+  if(!pw||pw.length<4) throw new Error('PDF_PASSWORD_SHORT');
+  const out=await runQpdf(new Uint8Array(await file.arrayBuffer()),['--encrypt',pw,pw+'#'+Math.random().toString(36).slice(2,10),'256','--','/in.pdf','/out.pdf']);
+  return new Blob([out],{type:'application/pdf'});
+}
+async function pdfUnlock(file,pw){
+  const out=await runQpdf(new Uint8Array(await file.arrayBuffer()),['--password='+String(pw||''),'--decrypt','/in.pdf','/out.pdf']);
+  return new Blob([out],{type:'application/pdf'});
+}
+/* Background removal for photos of PEOPLE (MediaPipe selfie segmentation, Apache-2.0, ~6MB, on the device).
+   The mask is softened at the edge; the result can be transparent (PNG), a colour, or a blurred version of the photo. */
+let _selfie=null;
+async function selfieMask(img){
+  const base=await LIB.selfie();
+  if(!_selfie){ _selfie=new window.SelfieSegmentation({locateFile:f=>base+'/'+f}); _selfie.setOptions({modelSelection:0,selfieMode:false}); await _selfie.initialize(); }
+  return await new Promise((res,rej)=>{ const t=setTimeout(()=>rej(new Error('SEGMENT_TIMEOUT')),30000); _selfie.onResults(r=>{ clearTimeout(t); res(r.segmentationMask); }); _selfie.send({image:img}).catch(e=>{ clearTimeout(t); rej(e); }); });
+}
+async function removeBackground(file,{bg='transparent',color='#ffffff',feather=2}={},onProgress){
+  onProgress&&onProgress(T('bg_loading'),null);
+  if(/heic|heif/i.test(file.type||'')||/\.hei[cf]$/i.test(file.name||'')) file=await imageConvert(file,{to:'image/png'});
+  const img=await loadImageEl(file); const W=img.naturalWidth, H=img.naturalHeight;
+  const work=el('canvas'); const k=Math.min(1,1280/Math.max(W,H)); work.width=Math.round(W*k); work.height=Math.round(H*k); work.getContext('2d').drawImage(img,0,0,work.width,work.height);
+  onProgress&&onProgress(T('processing'),null);
+  const mask=await selfieMask(work);
+  const out=el('canvas'); out.width=W; out.height=H; const ctx=out.getContext('2d');
+  const m=el('canvas'); m.width=W; m.height=H; const mc=m.getContext('2d'); mc.filter=`blur(${Math.max(0,feather)*Math.max(1,W/800)}px)`; mc.drawImage(mask,0,0,W,H); mc.filter='none';
+  // mask colour channel → alpha
+  const md=mc.getImageData(0,0,W,H), a=md.data; for(let i=0;i<a.length;i+=4){ const v=a[i]; a[i]=a[i+1]=a[i+2]=0; a[i+3]=v; } mc.putImageData(md,0,0);
+  ctx.drawImage(img,0,0); ctx.globalCompositeOperation='destination-in'; ctx.drawImage(m,0,0); ctx.globalCompositeOperation='destination-over';
+  if(bg==='color'){ ctx.fillStyle=color; ctx.fillRect(0,0,W,H); }
+  else if(bg==='blur'){ ctx.filter=`blur(${Math.round(Math.max(W,H)/80)}px)`; ctx.drawImage(img,0,0); ctx.filter='none'; }
+  ctx.globalCompositeOperation='source-over';
+  const type=bg==='transparent'?'image/png':'image/jpeg';
+  return canvasToBlob(out,type,0.92);
+}
+
+/* Burned-in subtitles (part פ״ב §1). Every caption is drawn by the BROWSER on a transparent full-frame PNG
+   (correct Hebrew/Arabic shaping and direction — ffmpeg's drawtext would print Hebrew backwards and needs fonts),
+   then ffmpeg overlays the PNGs as one timed stream (concat demuxer: blank → caption → blank …). */
+function videoInfo(file){
+  return new Promise(res=>{ const u=URL.createObjectURL(file); const v=el('video'); v.preload='metadata'; v.muted=true; let done=false;
+    const fin=r=>{ if(done)return; done=true; try{URL.revokeObjectURL(u);}catch(e){} res(r); };
+    v.onloadedmetadata=()=>fin({w:v.videoWidth,h:v.videoHeight,dur:Number.isFinite(v.duration)?v.duration:null}); v.onerror=()=>fin(null); setTimeout(()=>fin(null),10000); v.src=u; });
+}
+function wrapLines(ctx,text,maxW){
+  const out=[]; String(text).split(/\n/).forEach(par=>{ let line=''; par.split(/\s+/).filter(Boolean).forEach(w=>{ const t=line?line+' '+w:w; if(line&&ctx.measureText(t).width>maxW){ out.push(line); line=w; } else line=t; }); if(line) out.push(line); });
+  return out.slice(0,4);
+}
+async function cuePng(text,W,H,o){
+  const c=el('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const fs=Math.max(14,Math.round(Math.min(W,H)*({s:0.05,m:0.065,l:0.085}[o.size]||0.065)));
+  x.font=`700 ${fs}px system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Hebrew", Arial, sans-serif`;
+  x.direction=hasRTLText(text)?'rtl':'ltr'; x.textAlign='center'; x.textBaseline='middle';
+  const lines=wrapLines(x,text,W*0.88), lh=fs*1.3, blockH=lines.length*lh;
+  const y0=o.pos==='top'?H*0.06:H-H*0.08-blockH;
+  lines.forEach((ln,i)=>{ const cy=y0+lh*(i+0.5), w=x.measureText(ln).width;
+    if(o.style!=='outline'){ const pad=fs*0.35; x.fillStyle='rgba(0,0,0,0.62)'; x.beginPath(); (x.roundRect?x.roundRect(W/2-w/2-pad,cy-lh/2+1,w+pad*2,lh-2,fs*0.2):x.rect(W/2-w/2-pad,cy-lh/2+1,w+pad*2,lh-2)); x.fill(); }
+    else { x.lineJoin='round'; x.lineWidth=Math.max(3,fs*0.16); x.strokeStyle='#000'; x.strokeText(ln,W/2,cy); }
+    x.fillStyle=o.color||'#ffffff'; x.fillText(ln,W/2,cy); });
+  const b=await canvasToBlob(c,'image/png'); c.width=c.height=1; return new Uint8Array(await b.arrayBuffer());
+}
+async function burnSubtitles(file,segs,o,onP){
+  const info=await videoInfo(file); if(!info||!info.w||!info.h) throw new Error('VIDEO_INFO');
+  let W=info.w,H=info.h; if(W%2)W--; if(H%2)H--;
+  segs=segs.filter(g=>g.end>g.start&&String(g.text||'').trim()).sort((a,b)=>a.start-b.start);
+  if(!segs.length) throw new Error('SRT_EMPTY');
+  onP&&onP(T('sub_drawing'),null);
+  const files=[]; const blankC=el('canvas'); blankC.width=W; blankC.height=H; files.push({name:'blank.png',data:new Uint8Array(await (await canvasToBlob(blankC,'image/png')).arrayBuffer())}); blankC.width=blankC.height=1;
+  const list=['ffconcat version 1.0']; let t=0; const add=(n,d)=>{ if(d>0.001){ list.push('file '+n,'duration '+d.toFixed(3)); } };
+  for(let i=0;i<segs.length;i++){ const g=segs[i]; const st=Math.max(g.start,t); if(st>t) add('blank.png',st-t);
+    const name=`s${i}.png`; files.push({name,data:await cuePng(g.text,W,H,o)}); const en=Math.max(st+0.05,g.end); add(name,en-st); t=en; checkConversionCancelled(); }
+  add('blank.png',Math.max(1,(info.dur||t)-t+1)); list.push('file blank.png');
+  files.push({name:'subs.txt',data:new TextEncoder().encode(list.join('\n')+'\n')});
+  const inName='input'+(extOf(file)||'.mp4'); files.unshift({name:inName,data:await fileToU8(file)});
+  const scale=(W!==info.w||H!==info.h)?`,scale=${W}:${H}`:'';
+  const out=await runFFmpeg(files,['-i',inName,'-f','concat','-safe','0','-i','subs.txt',
+    '-filter_complex',`[0:v]format=yuv420p${scale}[b];[1:v]format=rgba[s];[b][s]overlay=0:0:eof_action=pass:shortest=0,format=yuv420p[v]`,
+    '-map','[v]','-map','0:a?','-c:v','libx264','-preset','veryfast','-crf','22','-c:a','aac','-b:a','160k','-movflags','+faststart','out.mp4'],'out.mp4',onP);
+  return new Blob([out],{type:'video/mp4'});
+}
+function editSrtDialog(srt,baseName){
+  return new Promise((res,rej)=>{
+    modal(`<h3>${T('sub_edit_title')}</h3><div class="rd" style="margin-bottom:8px">${T('sub_edit_hint')}</div><textarea class="txt" id="srtEd" dir="auto" spellcheck="false" style="min-height:42vh;font-size:14px;line-height:1.5"></textarea>
+      <div class="mbtns"><button class="mbtn-ghost" id="srtCancel">${T('cancel')}</button><button class="mbtn-ghost" id="srtSave">💾 SRT</button><button class="mbtn-primary" id="srtGo">${T('sub_burn')}</button></div>`);
+    $('#srtEd').value=srt; let done=false; const wrap=$('#modalWrap');
+    const obs=new MutationObserver(()=>{ if(!wrap.classList.contains('open')&&!done){ done=true; obs.disconnect(); rej(new Error('PDF_CANCEL')); } });
+    obs.observe(wrap,{attributes:true,attributeFilter:['class']});
+    $('#srtCancel').onclick=()=>closeModal();
+    $('#srtSave').onclick=()=>downloadBlob(new Blob([$('#srtEd').value],{type:'application/x-subrip'}),renameExt(baseName||'video','srt'));
+    $('#srtGo').onclick=()=>{ const v=$('#srtEd').value; if(!parseSrt(v).length){ toast(T('err_srt_empty'),true); return; } done=true; obs.disconnect(); closeModal(); res(v); };
+  });
+}
+async function videoSubtitles(f,o,p){
+  let srt;
+  if(o.source==='srt'){ if(!o.srtfile) throw new Error('SRT_NEEDED'); srt=await o.srtfile.text(); if(!parseSrt(srt).length) throw new Error('SRT_EMPTY'); }
+  else { if(navigator.onLine===false) throw new Error('AI_OFFLINE'); if(!aiReady()) throw new Error('AI_NEED_KEY'); srt=await aiTranscribe(f,p); }
+  if(o.review!==false) srt=await editSrtDialog(srt,f.name);
+  progress(T('loading_engine'),null);
+  const blob=await burnSubtitles(f,parseSrt(srt),o,p); return {blob,name:renameExt(f.name,'subtitled.mp4')};
+}
+
 const IMG_ACCEPT="image/*,.heic,.heif";
 const AUD_ACCEPT="audio/*,video/*";
 const AUDIO_ONLY_ACCEPT="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus";
@@ -2003,9 +2326,14 @@ const CONVERTERS = {
     run:async(f,o,p)=>{ const b=await imageConvert(f,{to:o.to,quality:o.quality}); return {blob:b,name:renameExt(f.name,extFromMime(o.to))}; } },
 
   image_ocr:{ cat:'image', title:"OCR לתמונה → טקסט", desc:"זיהוי עברית ואנגלית מקומי בדפדפן", in:'file', accept:IMG_ACCEPT, out:'text', ocr:true,
-    opts:[{type:'seg',key:'language',label:'opt_ocr_lang',def:'heb+eng',options:[['heb+eng','ocr_both'],['heb','ocr_he'],['eng','ocr_en']]}],
-    run:async(f,o,p)=>{ const text=await ocrImage(f,o.language,p); if(!text)throw new Error('OCR_EMPTY'); return {text,name:renameExt(f.name,'txt')}; } },
+    opts:[{type:'seg',key:'language',label:'opt_ocr_lang',def:'heb+eng',options:[['heb+eng','ocr_both'],['heb','ocr_he'],['eng','ocr_en']]},{type:'toggle',key:'enhance',label:'ocr_enhance',def:true}],
+    run:async(f,o,p)=>{ const text=await ocrImage(f,o.language,p,o.enhance!==false); if(!text)throw new Error('OCR_EMPTY'); return {text,name:renameExt(f.name,'txt'),note:cv.lastOcrQuality&&cv.lastOcrQuality.weak?T('ocr_weak'):''}; } },
 
+  remove_background:{ cat:'image', title:"הסרת רקע (אנשים)", desc:"רקע שקוף, צבע או טשטוש — לתמונות של אנשים", in:'file', accept:IMG_ACCEPT, noteKey:'bg_note',
+    opts:[{type:'seg',key:'bg',label:'bg_mode',def:'transparent',options:[['transparent','bg_transparent'],['color','bg_color'],['blur','bg_blur']]},{type:'color',key:'color',label:'opt_bg',def:'#ffffff'}],
+    run:async(f,o,p)=>{ const b=await removeBackground(f,o,p); return {blob:b,name:renameExt(f.name,o.bg==='transparent'?'nobg.png':'nobg.jpg')}; } },
+  image_ai_ocr:{ cat:'ai', title:"טקסט מתמונה עם בינה", desc:"הכי מדויק לעברית ולכתב יד", in:'file', accept:IMG_ACCEPT, tag:'ai', out:'text',
+    opts:[], run:async(f,o,p)=>({text:await aiVision(f,T('ai_ocr_prompt'),p),name:renameExt(f.name,'txt')}) },
   remove_image_metadata:{ cat:'image', title:"הסרת Metadata / EXIF", desc:"ניקוי GPS ופרטי מצלמה באופן מקומי", in:'file', accept:".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp", privacyNote:true,
     opts:[{type:'seg',key:'to',label:'metadata_format',def:'keep',options:[['keep','metadata_keep'],['image/jpeg','JPG'],['image/png','PNG'],['image/webp','WEBP']]},{type:'range',key:'quality',label:'opt_quality',min:70,max:100,step:5,def:95,fmt:v=>v+'%',scale:0.01}],
     run:async(f,o,p)=>{ const r=await stripImageMetadata(f,o); return {blob:r.blob,name:renameExt(f.name,extFromMime(r.mime))}; } },
@@ -2046,6 +2374,9 @@ const CONVERTERS = {
   extract_audio:{ cat:'audio', title:"וידאו → MP3", desc:"חילוץ פס הקול מסרטון", in:'file', accept:VID_ACCEPT, tag:'ff', media:true, video:true,
     opts:[], run:async(f,o,p)=>{ const b=await mediaConvert(f,'mp3',['-vn','-c:a','libmp3lame','-b:a','192k'],p); return {blob:b,name:renameExt(f.name,'mp3')}; } },
 
+  audio_denoise:{ cat:'audio', title:"ניקוי רעש מהקלטה", desc:"מוריד רחש, זמזום ורעש רקע", in:'file', accept:AUD_ACCEPT, tag:'ff', media:true,
+    opts:[{type:'seg',key:'strength',label:'denoise_strength',def:'medium',options:[['light','denoise_light'],['medium','denoise_medium'],['strong','denoise_strong']]}],
+    run:async(f,o,p)=>{ const r=await denoiseAudio(f,o.strength,p); return {blob:r.blob,name:renameExt(f.name,'clean.'+r.ext)}; } },
   audio_trim:{ cat:'audio', title:"חיתוך אודיו", desc:"נגן — גרור לבחירת קטע", in:'file', accept:AUD_ACCEPT, tag:'ff', trim:true,
     opts:[], run:async(f,o,p)=>{ const b=await trimMedia(f,+o.start||0,+o.end||0,false,p); return {blob:b,name:renameExt(f.name,'trim.'+((extOf(f)||'.mp3').slice(1)))}; } },
   normalize_audio:{ cat:'audio', title:"נרמול עוצמת שמע", desc:"איזון עוצמה מורגשת וייצוא ל-MP3", in:'file', accept:AUDIO_ONLY_ACCEPT, tag:'ff', media:true,
@@ -2073,7 +2404,14 @@ const CONVERTERS = {
     opts:[{type:'range',key:'crf',label:'opt_quality',min:20,max:34,step:1,def:28,fmt:v=>'CRF '+v}],
     run:async(f,o,p)=>{ const b=await mediaConvert(f,'mp4',['-c:v','libx264','-crf',String(o.crf),'-preset','veryfast','-c:a','aac','-b:a','128k','-pix_fmt','yuv420p'],p); return {blob:b,name:renameExt(f.name,'min.mp4')}; } },
 
-  video_to_size:{ cat:'video', title:"דחיסה ליעד גודל", desc:"וידאו שנכנס לוואטסאפ או למייל", in:'file', accept:VID_ACCEPT, tag:'ff', media:true, video:true, noteKey:'size_note_video',
+  video_subtitles:{ cat:'video', title:"כתוביות צרובות לסרטון", desc:"תמלול אוטומטי או קובץ SRT — עריכה ואז צריבה, עברית תקינה", in:'file', accept:VID_ACCEPT, tag:'ff', media:true, video:true, noteKey:'sub_note',
+    opts:[{type:'seg',key:'source',label:'sub_source',def:'ai',options:[['ai','sub_src_ai'],['srt','sub_src_srt']]},
+      {type:'image',key:'srtfile',label:'sub_srt_file',accept:'.srt',icon:'📄',chooseKey:'sub_choose_srt',changeKey:'sub_change_srt'},
+      {type:'seg',key:'size',label:'sub_size',def:'m',options:[['s','sub_s'],['m','sub_m'],['l','sub_l']]},
+      {type:'seg',key:'pos',label:'sub_pos',def:'bottom',options:[['bottom','sub_bottom'],['top','sub_top']]},
+      {type:'seg',key:'style',label:'sub_style',def:'box',options:[['box','sub_box'],['outline','sub_outline']]}],
+    run:videoSubtitles },
+  video_to_size:{ out_size_hint:(o)=>T('est_size').replace('{s}','≤ '+(+o.target||16)+'MB'), cat:'video', title:"דחיסה ליעד גודל", desc:"וידאו שנכנס לוואטסאפ או למייל", in:'file', accept:VID_ACCEPT, tag:'ff', media:true, video:true, noteKey:'size_note_video',
     opts:[{type:'seg',key:'target',label:'opt_target_size',def:'16',options:SIZE_OPTS}],
     run:async(f,o,p)=>{ const b=await videoToSize(f,+o.target||16,p); return {blob:b,name:renameExt(f.name,o.target+'mb.mp4')}; } },
   video_trim:{ cat:'video', title:"חיתוך וידאו", desc:"נגן — גרור לבחירת קטע", in:'file', accept:VID_ACCEPT, tag:'ff', trim:true, video:true,
@@ -2108,6 +2446,12 @@ const CONVERTERS = {
   pdf_to_size:{ cat:'doc', title:"PDF ליעד גודל", desc:"מקטין עד שהקובץ נכנס למגבלה (הופך לתמונות)", in:'file', accept:".pdf,application/pdf",
     opts:[{type:'seg',key:'target',label:'opt_target_size',def:'5',options:[['1','1 MB'],['2','2 MB'],['5','5 MB'],['10','10 MB'],['25','size_email']]}],
     run:async(f,o,p)=>{ const b=await pdfToSize(f,+o.target||5,p); return {blob:b,name:renameExt(f.name,'small.pdf')}; } },
+  pdf_protect:{ cat:'doc', title:"נעילת PDF בסיסמה", desc:"הצפנת AES-256 בלי לפגוע באיכות", in:'file', accept:".pdf,application/pdf", noteKey:'pdf_protect_note',
+    opts:[{type:'secret',key:'password',label:'pdf_new_password',def:''}],
+    run:async(f,o,p)=>{ const b=await pdfProtect(f,String(o.password||'')); return {blob:b,name:renameExt(f.name,'locked.pdf')}; } },
+  pdf_unlock:{ cat:'doc', title:"הסרת סיסמה מ-PDF", desc:"כשאתה יודע את הסיסמה — קובץ פתוח, בלי לפגוע באיכות", in:'file', accept:".pdf,application/pdf",
+    opts:[{type:'secret',key:'password',label:'pdf_password_placeholder',def:''}],
+    run:async(f,o,p)=>{ const b=await pdfUnlock(f,String(o.password||'')); return {blob:b,name:renameExt(f.name,'unlocked.pdf')}; } },
   pdf_compress:{ cat:'doc', title:"דחיסת PDF", desc:"מקטין גודל (הופך לתמונות)", in:'file', accept:".pdf,application/pdf",
     opts:[{type:'range',key:'quality',label:'opt_quality',min:30,max:90,step:5,def:60,fmt:v=>v+'%',scale:0.01}],
     run:async(f,o,p)=>{ const b=await pdfCompress(f,o.quality,p); return {blob:b,name:renameExt(f.name,'min.pdf')}; } },
@@ -2115,6 +2459,9 @@ const CONVERTERS = {
   pdf_to_text:{ cat:'doc', title:"PDF → טקסט", desc:"חילוץ הטקסט מקובץ PDF", in:'file', accept:".pdf,application/pdf", out:'text',
     opts:[], run:async(f,o,p)=>{ const b=await pdfToText(f,p); const txt=await b.text(); return {text: txt.trim()? txt : T('pdf_no_text'), name:renameExt(f.name,'txt')}; } },
 
+  pdf_searchable:{ cat:'doc', title:"PDF סרוק → PDF עם חיפוש", desc:"אותו מסמך בדיוק, ועכשיו אפשר לחפש ולהעתיק", in:'file', accept:".pdf,application/pdf", ocr:true, noteKey:'searchable_note',
+    opts:[{type:'seg',key:'language',label:'opt_ocr_lang',def:'heb+eng',options:[['heb+eng','ocr_both'],['heb','ocr_he'],['eng','ocr_en']]}],
+    run:async(f,o,p)=>({blob:await pdfSearchable(f,o.language,p),name:renameExt(f.name,'searchable.pdf')}) },
   pdf_ocr:{ cat:'doc', title:"OCR ל-PDF סרוק → טקסט", desc:"זיהוי עברית ואנגלית עמוד אחר עמוד", in:'file', accept:".pdf,application/pdf", out:'text', ocr:true,
     opts:[{type:'seg',key:'language',label:'opt_ocr_lang',def:'heb+eng',options:[['heb+eng','ocr_both'],['heb','ocr_he'],['eng','ocr_en']]}],
     run:async(f,o,p)=>{ const text=await ocrPdf(f,o.language,p); if(!text)throw new Error('OCR_EMPTY'); return {text,name:renameExt(f.name,'ocr.txt')}; } },
@@ -2313,7 +2660,7 @@ async function startPdfOrganizer(file){
   catch(e){if(cv.organizerToken!==token)return;if(host)host.innerHTML='';cv.file=null;renderChips();toast(friendlyError(e),true);}
 }
 function presetValuesForCurrentTool(){
-  const out={}; (cv.conv.opts||[]).forEach(o=>{const v=cv.opts[o.key];if(['string','number','boolean'].includes(typeof v))out[o.key]=v;}); return out;
+  const out={}; (cv.conv.opts||[]).forEach(o=>{ if(o.type==='secret')return; const v=cv.opts[o.key];if(['string','number','boolean'].includes(typeof v))out[o.key]=v;}); return out;
 }
 function applyPresetValues(values){
   (cv.conv.opts||[]).forEach(o=>{if(!Object.prototype.hasOwnProperty.call(values,o.key))return;let v=values[o.key];
@@ -2452,8 +2799,25 @@ function makeDrop(accept,multi,onFiles,label){
   d.ondrop=e=>{ e.preventDefault(); d.classList.remove('over'); const fs=filterAccepted(Array.from(e.dataTransfer.files||[]),accept,multi); if(fs.length)onFiles(fs); };
   return d;
 }
+/* Time estimate before converting. Learned per tool on this device (bytes per second of real runs);
+   until then a cautious default. Shown as "about", never as a promise. */
+const SPEED_DEFAULT={video:0.8e6,audio:4e6};
+function speedFor(id,kind){ const m=store.get('cn_speed',{}); const v=m&&m[id]; return (v&&v>1e4)?v:SPEED_DEFAULT[kind]*(offlineMT()?1.8:1); }
+function learnSpeed(id,bytes,ms){ if(!bytes||ms<800)return; const m=store.get('cn_speed',{})||{}; const v=bytes/(ms/1000); m[id]=m[id]?Math.round(m[id]*0.6+v*0.4):Math.round(v); store.set('cn_speed',m); }
+function fmtDur(sec){ sec=Math.max(1,Math.round(sec)); if(sec<8) return T('est_few'); if(sec<60) return T('est_sec').replace('{n}',sec); const m=Math.round(sec/60); return T('est_min').replace('{n}',m); }
+function estimateText(){
+  const conv=cv.conv; if(!conv||conv.tag!=='ff') return '';
+  const files=selectedFilesForCurrentConversion().filter(Boolean); const bytes=files.reduce((n,f)=>n+(f.size||0),0); if(!bytes) return '';
+  const kind=(conv.cat==='video'||conv.video||conv.in==='imgaudio')?'video':'audio';
+  let t='⏱️ '+T('est_time').replace('{t}',fmtDur(bytes/speedFor(cv.id,kind)));
+  if(conv.out_size_hint) t+=' · '+conv.out_size_hint(cv.opts,bytes);
+  if(!FF.loaded) t+=' · '+T('est_engine');
+  return t;
+}
+function renderEstimate(){ const host=$('#cvChips'); if(!host)return; const old=$('#cvEst'); if(old)old.remove(); const t=estimateText(); if(!t)return; const d=el('div','rd',t); d.id='cvEst'; d.style.cssText='margin-top:8px;opacity:.85'; host.appendChild(d);
+  if(!FF.loaded) offlineHit(ffCoreBases(false)[0]+'/ffmpeg-core.wasm').then(h=>{ if(h&&d.isConnected) d.textContent=t.replace(' · '+T('est_engine'),' · '+T('est_engine_local')); }); }
 function renderChips(){
-  const wrap=$('#cvChips'); if(!wrap)return; wrap.innerHTML='';
+  const wrap=$('#cvChips'); if(!wrap)return; wrap.innerHTML=''; setTimeout(renderEstimate,0);
   const add=(f,onRm,orderIndex=-1,orderTotal=0)=>{ const c=el('div','filechip'); const big=f.size>60*1024*1024;
     const icon=el('span','fi','📎');
     const info=el('div');
@@ -2494,12 +2858,15 @@ function makeOpt(o){
   } else if(o.type==='time'){
     const inp=el('input','txt'); inp.type='text'; inp.value=cv.opts[o.key]??o.def??''; inp.placeholder='mm:ss'; inp.inputMode='numeric';
     inp.oninput=()=>cv.opts[o.key]=inp.value; row.appendChild(inp);
+  } else if(o.type==='secret'){
+    const inp=el('input','txt'); inp.type='password'; inp.autocomplete='off'; inp.spellcheck=false; inp.value=cv.opts[o.key]||''; inp.oninput=()=>cv.opts[o.key]=inp.value; row.appendChild(inp);
   } else if(o.type==='image'){
     const box=el('div'); box.style.cssText='display:flex;gap:10px;align-items:center;flex-wrap:wrap';
-    const inp=el('input'); inp.type='file'; inp.accept=IMG_ACCEPT; inp.className='hidden';
+    const acc=o.accept||IMG_ACCEPT, ic=o.icon||'🖼️';
+    const inp=el('input'); inp.type='file'; inp.accept=acc; inp.className='hidden';
     const btn=el('button','linkbtn'); btn.type='button'; const nm=el('span','rd'); const rm=el('button','linkbtn'); rm.type='button'; rm.textContent='✕'; rm.style.color='var(--danger)';
-    const paint=()=>{ const f=cv.opts[o.key]; btn.textContent=f?'🖼️ '+T('change_image'):'🖼️ '+T('choose_image'); nm.textContent=f?f.name:''; rm.classList.toggle('hidden',!f); };
-    btn.onclick=()=>inp.click(); inp.onchange=()=>{ const f=inp.files&&inp.files[0]; if(f&&acceptFile(f,IMG_ACCEPT)) cv.opts[o.key]=f; inp.value=''; paint(); };
+    const paint=()=>{ const f=cv.opts[o.key]; btn.textContent=ic+' '+T(f?(o.changeKey||'change_image'):(o.chooseKey||'choose_image')); nm.textContent=f?f.name:''; rm.classList.toggle('hidden',!f); };
+    btn.onclick=()=>inp.click(); inp.onchange=()=>{ const f=inp.files&&inp.files[0]; if(f&&acceptFile(f,acc)) cv.opts[o.key]=f; else if(f) toast(T('err_filetype'),true); inp.value=''; paint(); };
     rm.onclick=()=>{ cv.opts[o.key]=null; paint(); }; box.append(btn,nm,rm,inp); paint(); row.appendChild(box);
   }
   return row;
@@ -2523,6 +2890,16 @@ function friendlyError(e){
   if(raw==='rename_pattern') return T('err_rename_pattern');
   if(raw==='canvas_unavailable') return T('err_canvas');
   if(raw==='already_small') return T('err_already_small');
+  if(raw==='pdf_password_wrong') return T('err_pdf_password_wrong');
+  if(raw==='pdf_encrypted_unlock') return T('err_pdf_encrypted_unlock');
+  if(raw==='pdf_already_text') return T('err_pdf_already_text');
+  if(raw==='srt_needed') return T('err_srt_needed');
+  if(raw==='srt_empty') return T('err_srt_empty');
+  if(raw==='ai_need_key') return T('ai_no_key');
+  if(raw==='ai_offline') return T('err_ai_offline');
+  if(raw==='video_info') return T('err_video_info');
+  if(raw==='pdf_password_short') return T('err_pdf_password_short');
+  if(raw==='segment_timeout') return T('err_segment');
   if(raw==='target_too_small') return T('err_target_too_small');
   if(raw==='target_missed') return T('err_target_missed');
   if(raw==='duration_unknown') return T('err_duration_unknown');
@@ -2544,7 +2921,7 @@ async function runConvert(){
   else if(conv.in==='text'){ input=cv.textVal||''; if(!input.trim())return toast(T('err_nofile'),true); }
   else if(conv.in==='imgaudio'){ if(!cv.imgFile||!cv.audFile)return toast(T('both_needed'),true); input={img:cv.imgFile,audio:cv.audFile}; }
   if(conv.tag==='ff' && typeof WebAssembly==='undefined'){ toast(T('err_wasm_unsupported'),true); return; }
-  if(conv.tag==='ff' && navigator.onLine===false && !FF.loaded){ toast(T('err_ff_offline'),true); return; }
+  if(conv.tag==='ff' && navigator.onLine===false && !FF.loaded && !(await offlineHit(ffCoreBases(offlineMT())[0]+'/ffmpeg-core.wasm')) && !(await offlineHit(ffCoreBases(false)[0]+'/ffmpeg-core.wasm'))){ toast(T('err_ff_offline'),true); return; }
   if(conv.tag==='ai' && navigator.onLine===false){ toast(T('err_ai_offline'),true); return; }
   if(conv.tag==='ai'&&!aiReady()){ toast(T('ai_no_key'),true); show('settings'); return; }
   const hasLarge=selectedFilesForCurrentConversion().some(f=>f&&f.size>60*1024*1024);
@@ -2552,7 +2929,9 @@ async function runConvert(){
   const cta=$('#cvCta'); cta.disabled=true; cv.cancelRequested=false;
   progress(conv.tag==='ff'?T('loading_engine'):T('processing'), null);
   try{
+    const t0=performance.now(), warm=FF.loaded;
     const res=await conv.run(input, cv.opts, (label,pct)=>progress(label,pct));
+    if(conv.tag==='ff'&&warm) learnSpeed(cv.id,selectedFilesForCurrentConversion().reduce((n,f)=>n+(f&&f.size||0),0),performance.now()-t0);
     result(res, conv);
     saveHistory(conv,res);
   }catch(e){ const st=$('#cvStatus'); st.innerHTML=''; const code=String(e?.message||''); if(code==='PDF_CANCEL')return; if(code==='CONVERSION_CANCELLED'){ toast(T('conversion_cancelled')); return; } console.error(e); toast(friendlyError(e),true); }
@@ -2571,6 +2950,7 @@ function result(res, conv){
   const st=$('#cvStatus');
   if(res.text!=null){
     st.innerHTML=`<div class="result"><div class="ri">✅</div><div class="rt">${T('done')}</div></div>`;
+    if(res.note){ const n=el('div','warn-box'); n.textContent='⚠️ '+res.note; n.style.marginTop='10px'; st.appendChild(n); }
     const ta=el('textarea','txt'); ta.readOnly=true; ta.value=res.text; ta.style.marginTop='12px'; st.appendChild(ta);
     const fe=el('div','filename-edit'); const fl=el('label'); fl.textContent=T('output_name'); const fn=el('input','txt'); fn.value=safeDownloadName(res.name||'output.txt'); fn.maxLength=180; fe.appendChild(fl); fe.appendChild(fn); st.appendChild(fe);
     const rowb=el('div'); rowb.style.display='flex'; rowb.style.gap='10px'; rowb.style.flexWrap='wrap'; rowb.style.marginTop='12px';
@@ -2917,10 +3297,10 @@ async function aiSummarize(file,onP){ onP&&onP(T('ai_working'),null);
   let txt=(await extractDocText(file)).slice(0,15000);
   return aiText(T('ai_summary_prompt')+'\n\n'+txt,{temperature:0.3});
 }
-async function aiDescribeImage(file,onP){ onP&&onP(T('ai_working'),null);
+async function aiDescribeImage(file,onP){ return aiVision(file,T('ai_describe_prompt'),onP); }
+async function aiVision(file,q,onP){ onP&&onP(T('ai_working'),null);
   let img=file; if(/heic|heif/i.test(file.type||'')||/\.hei[cf]$/i.test(file.name||'')){ img=await imageConvert(file,{to:'image/jpeg',quality:.9}); }
   const b64=await readBase64(img); const mime=img.type||'image/jpeg';
-  const q=T('ai_describe_prompt');
   const p=state.ai.provider;
   if(p==='gemini')return geminiGen([{text:q},{inline_data:{mime_type:mime,data:b64}}]);
   if(p==='claude')return claudeMsg([{type:'text',text:q},{type:'image',source:{type:'base64',media_type:mime,data:b64}}]);
@@ -3123,6 +3503,12 @@ function init(){
   renderSwatches();
   wireHeader(); wireSettings(); updateAiDot(); bootSecrets().catch(()=>{});
   setTimeout(()=>{ handleIncomingShare().catch(()=>{}); },50);
+  // "Open with ConvertNest" from the file manager (installed PWA, Chrome desktop / ChromeOS; Android when supported)
+  if('launchQueue' in window && window.launchQueue && typeof window.launchQueue.setConsumer==='function'){
+    window.launchQueue.setConsumer(async params=>{ try{ if(!params||!params.files||!params.files.length) return;
+      const files=(await Promise.all(params.files.slice(0,20).map(h=>h.getFile().catch(()=>null)))).filter(Boolean);
+      if(files.length){ show('home'); quickPick(files); } }catch(e){} });
+  }
   // boot migration: clear a stored model that is known to be gone (Gemini 1.x/2.x, or on the block list)
   if(state.ai&&state.ai.provider==='gemini'&&(/gemini-(1|2)\./.test(state.ai.model||'')||gemDead().includes(state.ai.model))){ state.ai.model=''; persistAiSettings(); }
   if(!store.get('cn_seen',0)) setTimeout(()=>tour(0),400);
@@ -3299,7 +3685,21 @@ window.CN_TOPICS = {
     "page numbers","number the pages","номера страниц","números de página","ترقيم الصفحات"],
   pdf_watermark:["סימן מים ל-PDF","לכתוב טיוטה על המסמך","חותמת על PDF","להוסיף 'סודי' למסמך",
     "watermark pdf","stamp a pdf","водяной знак pdf","marca de agua pdf","علامة مائية pdf"],
-  pdf_to_size:["PDF גדול מדי למייל","להקטין PDF למגבלה","המסמך לא עולה לאתר","PDF עד 5 מגה","האתר מגביל גודל קובץ",
+  video_subtitles:["כתוביות צרובות","לצרוב כתוביות בסרטון","להוסיף כתוביות לסרטון לאינסטגרם","כתוביות שמופיעות על הסרטון","סרטון עם כתוביות בעברית","טקסט על הסרטון שמסונכרן לדיבור",
+    "burn subtitles","hardcode captions","add captions to video","вшить субтитры","subtítulos incrustados","حرق الترجمة في الفيديو"],
+  pdf_searchable:["PDF שאפשר לחפש בו","לחפש מילה במסמך סרוק","להפוך סריקה ל-PDF עם טקסט","PDF סרוק עם שכבת טקסט","שהמסמך הסרוק יהיה ניתן לחיפוש",
+    "searchable pdf","make scanned pdf searchable","pdf с поиском","pdf con búsqueda","pdf قابل للبحث"],
+  audio_denoise:["יש רעש ברקע","להוריד רעשים","רחש ברקע","זמזום ברקע","לנקות רעשים","רעש של מזגן","הקלטה רועשת",
+    "remove background noise","denoise audio","hiss in recording","убрать шум","quitar ruido","إزالة الضوضاء"],
+  pdf_protect:["לשים סיסמה על PDF","לנעול PDF","להצפין מסמך","להגן על PDF בסיסמה","שאף אחד לא יפתח את המסמך",
+    "password protect pdf","lock pdf","encrypt pdf","защитить pdf паролем","proteger pdf con contraseña","حماية pdf بكلمة مرور"],
+  pdf_unlock:["להוריד סיסמה מ-PDF","לפתוח PDF נעול","להסיר הצפנה מ-PDF","PDF עם סיסמה שאני יודע","נמאס להקליד סיסמה למסמך",
+    "remove pdf password","unlock pdf","decrypt pdf","снять пароль с pdf","quitar contraseña pdf","إزالة كلمة مرور pdf"],
+  remove_background:["להסיר רקע מתמונה","רקע שקוף","להוריד את הרקע","תמונת פרופיל בלי רקע","לטשטש את הרקע","להחליף רקע לצבע לבן",
+    "remove background","transparent background","blur background","удалить фон","quitar fondo","إزالة الخلفية"],
+  image_ai_ocr:["כתב יד לטקסט","לקרוא כתב יד","OCR מדויק יותר","הטקסט מהתמונה יצא ג'יבריש","זיהוי טקסט עם בינה",
+    "handwriting to text","ai ocr","рукописный текст","texto manuscrito","خط اليد إلى نص"],
+  pdf_to_size:["PDF גדול מדי למייל","להקטין PDF למגבלה","האתר לא מקבל את ה-PDF","PDF עד 5 מגה","האתר מגביל גודל קובץ",
     "pdf too big to upload","pdf under 5mb","pdf слишком большой","pdf demasiado grande","pdf كبير جداً"],
   pdf_compress:["לדחוס PDF","להקטין PDF","PDF כבד","להקטין משקל של מסמך",
     "compress pdf","reduce pdf size","сжать pdf","comprimir pdf","ضغط pdf"],
@@ -3372,7 +3772,7 @@ window.CN_TOPICS = {
 /* Help answers (he/en full; ru/es/ar short). Optional "go": a screen or tool to open. */
 window.CN_HELP = {
   h_privacy:{go:null,he:'כל ההמרות רצות בתוך הדפדפן שלך — הקבצים לא עולים לשום שרת. רק כלי הבינה (תמלול, סיכום, תיאור תמונה) שולחים את התוכן, ורק לספק שבחרת עם המפתח שלך.',en:'All conversions run inside your browser — files are never uploaded. Only the AI tools (transcription, summary, image description) send content, and only to the provider you chose with your own key.',ru:'Все преобразования выполняются в браузере — файлы никуда не загружаются. Только инструменты ИИ отправляют данные выбранному вами провайдеру.',es:'Todo se convierte dentro de tu navegador; los archivos no se suben. Solo las herramientas de IA envían contenido, y solo al proveedor que elijas.',ar:'كل التحويلات تتم داخل متصفحك ولا تُرفع الملفات. فقط أدوات الذكاء الاصطناعي ترسل المحتوى إلى المزود الذي تختاره.'},
-  h_offline:{go:null,he:'רוב הכלים עובדים בלי אינטרנט אחרי שנפתחו פעם אחת. מנוע המדיה (אודיו/וידאו) צריך אינטרנט בפעם הראשונה כדי להיטען, והבינה תמיד צריכה רשת.',en:'Most tools work offline after they were opened once. The media engine (audio/video) needs internet the first time it loads, and AI always needs a connection.',ru:'Большинство инструментов работает офлайн после первого открытия. Медиадвижку нужен интернет при первой загрузке, ИИ — всегда.',es:'La mayoría funciona sin conexión tras abrirla una vez. El motor multimedia necesita internet la primera vez y la IA siempre.',ar:'معظم الأدوات تعمل دون إنترنت بعد فتحها مرة. محرك الوسائط يحتاج الإنترنت أول مرة، والذكاء الاصطناعي دائماً.'},
+  h_offline:{go:'settings',he:'רוב הכלים עובדים בלי אינטרנט אחרי שנפתחו פעם אחת. כדי שגם וידאו, אודיו, OCR והסרת רקע יעבדו בלי רשת: הגדרות ← "עבודה בלי אינטרנט" ← הורד (פעם אחת, כ-100MB). הבינה תמיד צריכה רשת.',en:'Most tools work offline after they were opened once. For video, audio, OCR and background removal offline too: Settings → "Work without internet" → Download (once, about 100MB). AI always needs a connection.',ru:'Большинство инструментов работает офлайн после первого открытия. Чтобы видео, аудио, OCR и удаление фона тоже работали без сети: Настройки → «Работа без интернета» → Скачать (один раз, ~100 МБ). ИИ всегда нужен интернет.',es:'La mayoría funciona sin conexión tras abrirla una vez. Para que vídeo, audio, OCR y quitar fondo también funcionen: Ajustes → «Trabajar sin internet» → Descargar (una vez, ~100 MB). La IA siempre necesita conexión.',ar:'معظم الأدوات تعمل دون إنترنت بعد فتحها مرة. لكي يعمل الفيديو والصوت وOCR وإزالة الخلفية دون شبكة: الإعدادات ← «العمل دون إنترنت» ← تنزيل (مرة واحدة، نحو 100MB). الذكاء الاصطناعي يحتاج الشبكة دائماً.'},
   h_slow:{go:null,he:'בפעם הראשונה מורד מנוע המדיה (כ-31MB) — אחר כך הוא שמור. ההמרה עצמה רצה במעבד של המכשיר, אז סרטונים ארוכים לוקחים זמן. בכתובת pages.dev המנוע משתמש בכמה ליבות ומהיר יותר. ל-MP3+תמונה: בלי גל קול זה הכי מהיר.',en:'The first time, the media engine (~31MB) downloads — after that it is cached. Conversion runs on your device, so long videos take time. On the pages.dev address the engine uses several cores and is faster. For MP3 + image, leaving the waveform off is fastest.',ru:'В первый раз загружается движок (~31 МБ), потом он в кэше. Преобразование идёт на устройстве, длинные видео — дольше.',es:'La primera vez se descarga el motor (~31 MB); luego queda guardado. La conversión usa tu dispositivo, así que los vídeos largos tardan.',ar:'في المرة الأولى يُنزَّل المحرك (~31MB) ثم يُحفظ. التحويل يتم على جهازك، لذا تستغرق الفيديوهات الطويلة وقتاً.'},
   h_bigfile:{go:null,he:'קבצים גדולים מאוד (מעל ~500MB או סרטון 4K ארוך) עלולים למצות את הזיכרון בטלפון. כדאי לחתוך קודם, להקטין רזולוציה, או להמיר במחשב.',en:'Very large files (over ~500MB, or long 4K video) can run out of phone memory. Trim first, lower the resolution, or convert on a computer.',ru:'Очень большие файлы могут исчерпать память телефона. Сначала обрежьте или конвертируйте на компьютере.',es:'Los archivos muy grandes pueden agotar la memoria del móvil. Recorta antes o usa un ordenador.',ar:'الملفات الكبيرة جداً قد تستنفد ذاكرة الهاتف. قصّها أولاً أو استخدم حاسوباً.'},
   h_aikey:{go:'settings',he:'הכלים עובדים בלי בינה. לתמלול, סיכום ותיאור תמונה צריך מפתח: הכי קל — Groq (חינם ובלי כרטיס, הרשמה במייל) או Gemini (חינם). פתחתי לך את ההגדרות.',en:'The tools work without AI. Transcription, summaries and image description need a key: easiest is Groq (free, no card, email sign-up) or Gemini (free). I opened Settings for you.',ru:'Инструменты работают без ИИ. Для расшифровки и резюме нужен ключ: проще всего Groq (бесплатно, без карты) или Gemini. Открыл настройки.',es:'Las herramientas funcionan sin IA. Para transcribir o resumir necesitas una clave: Groq (gratis, sin tarjeta) o Gemini. Abrí Ajustes.',ar:'الأدوات تعمل دون ذكاء اصطناعي. للتفريغ والتلخيص تحتاج مفتاحاً: Groq (مجاني بلا بطاقة) أو Gemini. فتحت الإعدادات.'},
