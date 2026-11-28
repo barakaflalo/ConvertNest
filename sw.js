@@ -26,7 +26,7 @@
    - Version-pinned CDN libraries: network-first, cached as an offline fallback (ffmpeg excluded: large, COEP-sensitive).
    - Never touches non-GET requests or other origins (AI providers, LM Studio, custom endpoints)
      — except the share-target POST, which is handled first. */
-const VERSION = "convertnest-v1.5.1";
+const VERSION = "convertnest-v1.5.3";
 const RUNTIME_LIBS = 'convertnest-runtime-libs-v5';
 const SHARE_CACHE = 'convertnest-share';   // not versioned: survives updates (part מ״ב §6)
 const OFFLINE_CACHE = 'convertnest-offline-v1'; // engines the user chose to download (Settings) — not versioned, survives updates

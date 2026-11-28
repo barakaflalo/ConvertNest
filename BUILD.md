@@ -12,6 +12,32 @@ Live address: **https://convertnest-app.pages.dev** (Cloudflare Pages, reads thi
 - After deploying: open the installed app 4–5 times, then once in airplane mode.
   Settings → Help → "Check media engine" should say multi-thread on pages.dev.
 
+## 1.5.3 (Nov 2026) — Recipes
+- **Recipes:** several tools in a row on one file, one tap. Six ready ones (WhatsApp video, ready Reel, receipts →
+  one PDF for email, photo for the web, clean recording, scan → searchable + locked PDF).
+- **Your own recipes are recorded from real use:** on any file result, "➡️ Continue with another tool" offers only
+  tools that accept that result and opens the next tool with it; after two steps "💾 Save as recipe". Every step was
+  already proven on the user's own file. Opening a tool normally starts a new chain.
+- Files (music) and passwords are never stored in a recipe — a step that needs one asks for it once, before
+  anything runs. A step that is "already small enough" passes the file on unchanged instead of stopping the recipe
+  (found by the tests: the WhatsApp recipe failed on a small clip).
+- Not in recipes: text results, AI tools, the PDF page organizer and subtitles (they need the user's eyes mid-way).
+- Lesson (again, part פ״א): recipe step lines like "PDF ליעד גודל" start with a Latin word — `dir=auto` makes them
+  LTR and jumbles them. Lines get the UI direction explicitly; user-named recipes keep `dir=auto`.
+
+## 1.5.2 (Nov 2026) — video tools
+- **Reels / Story / square / 4:5:** the whole video stays in frame over a blurred copy of itself (or black/white);
+  720p by default (fast on phones), 1080p optional.
+- **Speed** 0.5×–3× (setpts + atempo chain, natural pitch) · **Rotate / mirror** · **Merge clips** of any size and
+  format: fitted into the first clip's frame (or 9:16 / 16:9) without stretching; a clip with no sound gets
+  exact-length silence (`anullsrc -t`) so the sound never drifts (verified: 3 clips, the silent one stays at −91dB).
+- **Add music:** replace the sound or mix under it (volume), song looped if short, cut to the video's exact length
+  (`-t`, never `-shortest`), 3-second fade-out; the picture is copied without re-encoding (fast).
+- Brain: new held-out questions for the video tools were 3/5 on the first run. Two misses were caused by a phrase
+  collision ("להפוך סרטון לשיר" / "להפוך סרטון לסטורי" made "הסרטון הפוך" mean extract-audio/reels) — those two
+  phrases were reworded. After that fix (so no longer a clean held-out number) 4/5; "צילמתי את הסרטון הפוך" now ranks
+  rotate first but not confidently, so the assistant offers choices instead of opening a tool.
+
 ## 1.5.1 (Nov 2026) — burned-in subtitles + searchable PDF
 - **Burned-in subtitles:** auto transcription (Groq/Gemini) or the user's SRT → an editor (fix words/times, save SRT)
   → burned on the device. Each caption is drawn by the browser on a transparent PNG (correct Hebrew/Arabic shaping

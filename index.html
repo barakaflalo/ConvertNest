@@ -252,6 +252,9 @@ kbd{background:var(--card-2);border:1px solid var(--line);border-radius:6px;padd
   .modal-wrap{padding:12px}.modal{padding:18px}.modal .mbtns{flex-wrap:wrap}.modal .mbtns button{min-width:120px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.rc-home{display:flex;align-items:center;gap:14px;width:100%;margin-top:12px;padding:14px 16px;border-radius:18px;border:1px solid var(--line,#2a2a2e);background:var(--card,#141416);color:inherit;text-align:start;cursor:pointer;font:inherit}
+.rc-home .ic{font-size:28px;line-height:1}.rc-home .rc-txt{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}.rc-home .rc-txt b{font-size:17px}.rc-home .rc-txt span{font-size:13px;opacity:.75}
+.rc-home .rc-go{font-size:24px;opacity:.6}[dir=rtl] .rc-home .rc-go{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -289,6 +292,7 @@ kbd{background:var(--card-2);border:1px solid var(--line);border-radius:6px;padd
   <div class="toolsearch"><input class="txt" id="toolSearch" type="search" data-t-placeholder="search_tools" placeholder="חפש המרה או כלי..."><button class="iconbtn" id="clearSearch" title="Clear">✕</button></div>
   <div class="smart-list" id="searchResults"></div>
   <button class="linkbtn ask-asst" id="askAsst" type="button" data-t="asst_ask_home">🪄 לא בטוח איזה כלי? תשאל אותי</button>
+  <button class="rc-home" id="btnRecipes" type="button" onclick="show('recipes')"><span class="ic">🧪</span><span class="rc-txt"><b data-t="rc_title">מתכונים</b><span data-t="rc_home_d">כמה פעולות ברצף בלחיצה אחת — למשל לוואטסאפ</span></span><span class="rc-go" aria-hidden="true">›</span></button>
   <div class="home-strip hidden" id="favStrip"><h3 data-t="favorites">מועדפים</h3><div class="home-mini" id="favList"></div></div>
   <div class="home-strip hidden" id="recentStrip"><h3 data-t="recent_tools">כלים אחרונים</h3><div class="home-mini" id="recentList"></div></div>
 
@@ -320,6 +324,19 @@ kbd{background:var(--card-2);border:1px solid var(--line);border-radius:6px;padd
     </button>
   </div>
   <div class="foot"><span data-t="foot">גרסה</span> <span id="verHome"></span> · <b>AppNest</b> © 2026</div>
+</section>
+
+<!-- ===== RECIPES (part פ״ב §2) ===== -->
+<section class="screen" id="recipes">
+  <div class="backrow">
+    <button class="backbtn" data-home><span class="bk-arr" aria-hidden="true">→</span> <span class="bk-lbl">בית</span></button>
+  </div>
+  <h2 class="screen-title" data-t="rc_title">מתכונים</h2>
+  <p class="screen-sub" data-t="rc_sub">כמה פעולות ברצף, בלחיצה אחת. בחר מתכון ואז קובץ.</p>
+  <div id="rcList" style="display:grid;gap:12px"></div>
+  <div class="warn-box" style="margin-top:14px" data-t="rc_how">כדי ליצור מתכון משלך: המר קובץ בכל כלי, ובמסך התוצאה לחץ "המשך עם כלי אחר". אחרי שני שלבים או יותר יופיע "שמור כמתכון".</div>
+  <input type="file" id="rcFile" class="hidden">
+  <div id="rcStatus" style="margin-top:14px"></div>
 </section>
 
 <!-- ===== CATEGORY (generic) ===== -->
@@ -474,7 +491,7 @@ kbd{background:var(--card-2);border:1px solid var(--line);border-radius:6px;padd
 </script>
 <script>
 /* ---------- VERSION ---------- */
-const APP_VERSION = "1.5.1";
+const APP_VERSION = "1.5.3";
 const BACKUP_SCHEMA_VERSION = 2;
 
 /* ---------- STORAGE SHIM (localStorage + memory fallback) ---------- */
@@ -1042,6 +1059,22 @@ Object.assign(CONVERTER_TEXT.en,{"video_subtitles": ["Burned-in subtitles", "Aut
 Object.assign(CONVERTER_TEXT.ru,{"video_subtitles": ["Вшитые субтитры", "Автотранскрипция или SRT — правка и вшивание"], "pdf_searchable": ["Скан PDF → PDF с поиском", "Тот же документ, теперь с поиском и копированием"]});
 Object.assign(CONVERTER_TEXT.es,{"video_subtitles": ["Subtítulos incrustados", "Transcripción automática o SRT — edita e incrusta"], "pdf_searchable": ["PDF escaneado → PDF con búsqueda", "El mismo documento, ahora con búsqueda y copia"]});
 Object.assign(CONVERTER_TEXT.ar,{"video_subtitles": ["ترجمة محروقة في الفيديو", "تفريغ تلقائي أو SRT — حرّر ثم احرق"], "pdf_searchable": ["PDF ممسوح → PDF قابل للبحث", "نفس المستند، والآن يمكن البحث والنسخ"]});
+/* strings added in 1.5.2 */
+Object.assign(LANG.he,{"reels_ratio": "יחס", "reels_bg": "רקע", "reels_black": "שחור", "reels_white": "לבן", "reels_res": "איכות", "speed_label": "מהירות", "rotate_label": "סיבוב", "rot_cw": "90° ימינה", "rot_ccw": "90° שמאלה", "rot_hflip": "מראה", "rot_vflip": "הפוך", "merge_frame": "גודל", "merge_first": "כמו הראשון", "merge_note": "הסדר הוא סדר הבחירה. סרטונים בגדלים שונים מתאימים לפריים בלי מתיחה (פסים שחורים אם צריך).", "music_file": "קובץ מוזיקה", "choose_music": "בחר שיר", "change_music": "החלף שיר", "music_mode": "מה לעשות עם הקול", "music_mix": "מתחת לקול המקורי", "music_replace": "במקום הקול המקורי", "music_vol": "עוצמת המוזיקה", "err_music_needed": "בחר קובץ מוזיקה", "err_need_two": "צריך לפחות שני סרטונים", "preparing": "מכין"});
+Object.assign(LANG.en,{"reels_ratio": "Ratio", "reels_bg": "Background", "reels_black": "Black", "reels_white": "White", "reels_res": "Quality", "speed_label": "Speed", "rotate_label": "Rotate", "rot_cw": "90° right", "rot_ccw": "90° left", "rot_hflip": "Mirror", "rot_vflip": "Upside down", "merge_frame": "Size", "merge_first": "Like the first", "merge_note": "Order = the order you picked them. Clips of different sizes are fitted without stretching (black bars if needed).", "music_file": "Music file", "choose_music": "Choose song", "change_music": "Change song", "music_mode": "Original sound", "music_mix": "Music under it", "music_replace": "Replace it", "music_vol": "Music volume", "err_music_needed": "Choose a music file", "err_need_two": "Choose at least two videos", "preparing": "Preparing"});
+Object.assign(LANG.ru,{"reels_ratio": "Формат", "reels_bg": "Фон", "reels_black": "Чёрный", "reels_white": "Белый", "reels_res": "Качество", "speed_label": "Скорость", "rotate_label": "Поворот", "rot_cw": "90° вправо", "rot_ccw": "90° влево", "rot_hflip": "Зеркало", "rot_vflip": "Вверх ногами", "merge_frame": "Размер", "merge_first": "Как у первого", "merge_note": "Порядок = порядок выбора. Клипы разного размера вписываются без растяжения (чёрные полосы при необходимости).", "music_file": "Файл музыки", "choose_music": "Выбрать песню", "change_music": "Сменить песню", "music_mode": "Исходный звук", "music_mix": "Музыка под ним", "music_replace": "Заменить", "music_vol": "Громкость музыки", "err_music_needed": "Выберите файл музыки", "err_need_two": "Нужно минимум два видео", "preparing": "Подготовка"});
+Object.assign(LANG.es,{"reels_ratio": "Formato", "reels_bg": "Fondo", "reels_black": "Negro", "reels_white": "Blanco", "reels_res": "Calidad", "speed_label": "Velocidad", "rotate_label": "Girar", "rot_cw": "90° derecha", "rot_ccw": "90° izquierda", "rot_hflip": "Espejo", "rot_vflip": "Al revés", "merge_frame": "Tamaño", "merge_first": "Como el primero", "merge_note": "El orden es el de selección. Clips de distinto tamaño se ajustan sin estirar (barras negras si hace falta).", "music_file": "Archivo de música", "choose_music": "Elegir canción", "change_music": "Cambiar canción", "music_mode": "Sonido original", "music_mix": "Música debajo", "music_replace": "Reemplazarlo", "music_vol": "Volumen de la música", "err_music_needed": "Elige un archivo de música", "err_need_two": "Elige al menos dos vídeos", "preparing": "Preparando"});
+Object.assign(LANG.ar,{"reels_ratio": "النسبة", "reels_bg": "الخلفية", "reels_black": "أسود", "reels_white": "أبيض", "reels_res": "الجودة", "speed_label": "السرعة", "rotate_label": "التدوير", "rot_cw": "90° يميناً", "rot_ccw": "90° يساراً", "rot_hflip": "مرآة", "rot_vflip": "مقلوب", "merge_frame": "الحجم", "merge_first": "مثل الأول", "merge_note": "الترتيب حسب ترتيب الاختيار. المقاطع بأحجام مختلفة تُضبط دون تمطيط (أشرطة سوداء عند الحاجة).", "music_file": "ملف موسيقى", "choose_music": "اختر أغنية", "change_music": "تغيير الأغنية", "music_mode": "الصوت الأصلي", "music_mix": "موسيقى تحته", "music_replace": "استبداله", "music_vol": "مستوى الموسيقى", "err_music_needed": "اختر ملف موسيقى", "err_need_two": "اختر فيديوهين على الأقل", "preparing": "جارٍ التجهيز"});
+Object.assign(CONVERTER_TEXT.en,{"video_reels": ["Video for Reels / Story 9:16", "Whole video in frame, blurred background"], "video_speed": ["Change video speed", "Slow motion or faster — natural sound"], "video_rotate": ["Rotate / flip video", "90°, 180° or mirror"], "video_merge": ["Merge videos", "Several clips into one, in order"], "video_music": ["Add music to video", "Replace the sound or music under speech"]});
+Object.assign(CONVERTER_TEXT.ru,{"video_reels": ["Видео для Reels / Stories 9:16", "Всё видео в кадре, размытый фон"], "video_speed": ["Скорость видео", "Замедление или ускорение — естественный звук"], "video_rotate": ["Поворот / отражение видео", "90°, 180° или зеркало"], "video_merge": ["Объединить видео", "Несколько клипов в один по порядку"], "video_music": ["Музыка в видео", "Заменить звук или музыка под речью"]});
+Object.assign(CONVERTER_TEXT.es,{"video_reels": ["Vídeo para Reels / Historias 9:16", "Todo el vídeo en cuadro, fondo desenfocado"], "video_speed": ["Cambiar velocidad de vídeo", "Cámara lenta o rápida — sonido natural"], "video_rotate": ["Girar / voltear vídeo", "90°, 180° o espejo"], "video_merge": ["Unir vídeos", "Varios clips en uno, en orden"], "video_music": ["Añadir música al vídeo", "Reemplazar el sonido o música bajo la voz"]});
+Object.assign(CONVERTER_TEXT.ar,{"video_reels": ["فيديو للريلز / ستوري 9:16", "الفيديو كله داخل الإطار مع خلفية مموّهة"], "video_speed": ["تغيير سرعة الفيديو", "تصوير بطيء أو سريع — صوت طبيعي"], "video_rotate": ["تدوير / قلب الفيديو", "90° أو 180° أو مرآة"], "video_merge": ["دمج الفيديوهات", "عدة مقاطع في فيديو واحد بالترتيب"], "video_music": ["إضافة موسيقى للفيديو", "استبدال الصوت أو موسيقى تحت الكلام"]});
+/* strings added in 1.5.3 */
+Object.assign(LANG.he,{"rc_title": "מתכונים", "rc_sub": "כמה פעולות ברצף, בלחיצה אחת. בחר מתכון ואז קובץ.", "rc_how": "כדי ליצור מתכון משלך: המר קובץ בכל כלי, ובמסך התוצאה לחץ \"המשך עם כלי אחר\". אחרי שני שלבים או יותר יופיע \"שמור כמתכון\".", "rc_home_d": "כמה פעולות ברצף בלחיצה אחת — למשל לוואטסאפ", "rc_continue": "המשך עם כלי אחר", "rc_next_q": "מה לעשות עם התוצאה?", "rc_save": "שמור כמתכון ({n} שלבים)", "rc_name_q": "שם למתכון", "rc_saved": "המתכון נשמר — תמצא אותו ב\"מתכונים\"", "rc_mine": "המתכונים שלי", "rc_ready": "מתכונים מוכנים", "rc_run": "הפעל", "rc_del_q": "למחוק את המתכון?", "rc_needs": "המתכון צריך עוד כמה דברים", "rc_fill_all": "מלא את כל השדות", "rc_step": "שלב", "rc_err_type": "שלב {n} לא יכול לקבל את סוג הקובץ שיצא מהשלב הקודם", "rc_b_wa": "סרטון לוואטסאפ (עד 16MB)", "rc_b_reels": "רילס מוכן (9:16, עד 50MB)", "rc_b_receipts": "צילומי קבלות → PDF אחד למייל", "rc_b_photo": "תמונה לרשת — בלי מיקום, עד 500KB", "rc_b_clean": "הקלטה נקייה — רעש, עוצמה, MP3", "rc_b_scan": "סריקה → PDF עם חיפוש, נעול בסיסמה"});
+Object.assign(LANG.en,{"rc_title": "Recipes", "rc_sub": "Several steps in a row, one tap. Pick a recipe, then a file.", "rc_how": "To make your own: convert a file with any tool, then on the result tap \"Continue with another tool\". After two or more steps, \"Save as recipe\" appears.", "rc_home_d": "Several steps in one tap — e.g. for WhatsApp", "rc_continue": "Continue with another tool", "rc_next_q": "What next with the result?", "rc_save": "Save as recipe ({n} steps)", "rc_name_q": "Recipe name", "rc_saved": "Recipe saved — find it in \"Recipes\"", "rc_mine": "My recipes", "rc_ready": "Ready recipes", "rc_run": "Run", "rc_del_q": "Delete this recipe?", "rc_needs": "This recipe needs a few things", "rc_fill_all": "Fill in all fields", "rc_step": "Step", "rc_err_type": "Step {n} can't take the file type the previous step produced", "rc_b_wa": "Video for WhatsApp (up to 16MB)", "rc_b_reels": "Ready Reel (9:16, up to 50MB)", "rc_b_receipts": "Receipt photos → one PDF for email", "rc_b_photo": "Photo for the web — no location, up to 500KB", "rc_b_clean": "Clean recording — noise, volume, MP3", "rc_b_scan": "Scan → searchable PDF, password-locked"});
+Object.assign(LANG.ru,{"rc_title": "Рецепты", "rc_sub": "Несколько действий подряд одним нажатием. Выберите рецепт, затем файл.", "rc_how": "Чтобы создать свой: сконвертируйте файл любым инструментом и на экране результата нажмите «Продолжить другим инструментом». После двух шагов появится «Сохранить как рецепт».", "rc_home_d": "Несколько действий одним нажатием — например, для WhatsApp", "rc_continue": "Продолжить другим инструментом", "rc_next_q": "Что сделать с результатом?", "rc_save": "Сохранить как рецепт ({n} шага)", "rc_name_q": "Название рецепта", "rc_saved": "Рецепт сохранён — он в «Рецептах»", "rc_mine": "Мои рецепты", "rc_ready": "Готовые рецепты", "rc_run": "Запустить", "rc_del_q": "Удалить рецепт?", "rc_needs": "Рецепту нужно ещё кое-что", "rc_fill_all": "Заполните все поля", "rc_step": "Шаг", "rc_err_type": "Шаг {n} не принимает тип файла, полученный на предыдущем шаге", "rc_b_wa": "Видео для WhatsApp (до 16 МБ)", "rc_b_reels": "Готовый Reel (9:16, до 50 МБ)", "rc_b_receipts": "Фото чеков → один PDF для почты", "rc_b_photo": "Фото для сети — без геоданных, до 500 КБ", "rc_b_clean": "Чистая запись — шум, громкость, MP3", "rc_b_scan": "Скан → PDF с поиском, под паролем"});
+Object.assign(LANG.es,{"rc_title": "Recetas", "rc_sub": "Varios pasos seguidos con un toque. Elige una receta y luego un archivo.", "rc_how": "Para crear la tuya: convierte un archivo con cualquier herramienta y en el resultado toca «Seguir con otra herramienta». Tras dos o más pasos aparece «Guardar como receta».", "rc_home_d": "Varios pasos con un toque — p. ej. para WhatsApp", "rc_continue": "Seguir con otra herramienta", "rc_next_q": "¿Qué hacer con el resultado?", "rc_save": "Guardar como receta ({n} pasos)", "rc_name_q": "Nombre de la receta", "rc_saved": "Receta guardada — está en «Recetas»", "rc_mine": "Mis recetas", "rc_ready": "Recetas listas", "rc_run": "Ejecutar", "rc_del_q": "¿Borrar esta receta?", "rc_needs": "La receta necesita algunas cosas", "rc_fill_all": "Completa todos los campos", "rc_step": "Paso", "rc_err_type": "El paso {n} no acepta el tipo de archivo del paso anterior", "rc_b_wa": "Vídeo para WhatsApp (hasta 16 MB)", "rc_b_reels": "Reel listo (9:16, hasta 50 MB)", "rc_b_receipts": "Fotos de recibos → un PDF para email", "rc_b_photo": "Foto para la web — sin ubicación, hasta 500 KB", "rc_b_clean": "Grabación limpia — ruido, volumen, MP3", "rc_b_scan": "Escaneo → PDF con búsqueda, con contraseña"});
+Object.assign(LANG.ar,{"rc_title": "وصفات", "rc_sub": "عدة خطوات متتالية بلمسة واحدة. اختر وصفة ثم ملفاً.", "rc_how": "لإنشاء وصفتك: حوّل ملفاً بأي أداة، ثم في شاشة النتيجة اضغط «المتابعة بأداة أخرى». بعد خطوتين أو أكثر يظهر «حفظ كوصفة».", "rc_home_d": "عدة خطوات بلمسة واحدة — مثلاً لواتساب", "rc_continue": "المتابعة بأداة أخرى", "rc_next_q": "ماذا تفعل بالنتيجة؟", "rc_save": "حفظ كوصفة ({n} خطوات)", "rc_name_q": "اسم الوصفة", "rc_saved": "تم حفظ الوصفة — تجدها في «وصفات»", "rc_mine": "وصفاتي", "rc_ready": "وصفات جاهزة", "rc_run": "تشغيل", "rc_del_q": "حذف هذه الوصفة؟", "rc_needs": "الوصفة تحتاج بعض الأشياء", "rc_fill_all": "املأ كل الحقول", "rc_step": "خطوة", "rc_err_type": "الخطوة {n} لا تقبل نوع الملف الناتج عن الخطوة السابقة", "rc_b_wa": "فيديو لواتساب (حتى 16MB)", "rc_b_reels": "ريل جاهز (9:16، حتى 50MB)", "rc_b_receipts": "صور الإيصالات → PDF واحد للبريد", "rc_b_photo": "صورة للإنترنت — بلا موقع، حتى 500KB", "rc_b_clean": "تسجيل نظيف — ضوضاء، مستوى، MP3", "rc_b_scan": "مسح ضوئي → PDF قابل للبحث ومقفل"});
 /* RTL arrows: in a right-to-left line "תמונה → JPG" is read backwards. When the
    nearest strong letter on either side of the arrow is Hebrew/Arabic, use ← instead.
    A run that is Latin on both sides ("HEIC → JPG") stays as is (it renders LTR). */
@@ -1154,6 +1187,7 @@ function show(id,opts={}){
   if(exitArm){ clearTimeout(exitArm); exitArm=0; }
   updateBackLabels(); syncHistory();
   if(id==='settings'&&typeof bindOffline==='function'){ try{ bindOffline(); renderOffline(); }catch(e){} }
+  if(id==='recipes'&&typeof renderRecipes==='function'){ try{ renderRecipes(); }catch(e){} }
 }
 function backTarget(id){ const t=NAV.from[id]; return t&&t!==id&&document.getElementById(t)?t:'home'; }
 function screenName(id){
@@ -1161,6 +1195,7 @@ function screenName(id){
   if(id==='convert') return T('nav_tool');
   if(id==='settings') return T('set_title');
   if(id==='about') return T('nav_about');
+  if(id==='recipes') return T('rc_title');
   return T('back');
 }
 function updateBackLabels(){
@@ -2306,6 +2341,73 @@ async function videoSubtitles(f,o,p){
   const blob=await burnSubtitles(f,parseSrt(srt),o,p); return {blob,name:renameExt(f.name,'subtitled.mp4')};
 }
 
+/* ---------- Video tools (part פ״ב §3) — exact durations everywhere (lesson: never -shortest) ---------- */
+const VQ=['-c:v','libx264','-preset','veryfast','-crf','23','-pix_fmt','yuv420p','-movflags','+faststart'];
+async function ffHasAudio(file,name){ // tiny probe: copy 0.1s of the first audio stream; failure = no sound track
+  try{ await runFFmpeg([{name,data:await fileToU8(file)}],['-i',name,'-map','0:a:0','-t','0.1','-vn','probe.wav'],'probe.wav'); return true; }catch(e){ return false; }
+}
+function even(n){ n=Math.round(n); return n%2?n-1:n; }
+/* Reels / Shorts / square / 4:5: the whole video stays visible over a blurred (or plain) copy of itself. */
+async function videoReframe(file,o,onP){
+  const [aw,ah]=({'9:16':[9,16],'1:1':[1,1],'4:5':[4,5],'16:9':[16,9]})[o.ratio]||[9,16];
+  const long=o.res==='1080'?1920:1280; const W=even(aw>=ah?long:long*aw/ah), H=even(aw>=ah?long*ah/aw:long);
+  const inN='input'+(extOf(file)||'.mp4');
+  const bg=o.bg==='blur'?`[0:v]scale=${W}:${H}:force_original_aspect_ratio=increase,crop=${W}:${H},boxblur=luma_radius=min(h\\,w)/20:luma_power=2[bg]`
+    :`color=c=${o.bg==='white'?'white':'black'}:s=${W}x${H}[bg0];[bg0][0:v]scale2ref=${W}:${H}[bg][v0];[v0]nullsink`;
+  const fc=o.bg==='blur'?`${bg};[0:v]scale=${W}:${H}:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2:shortest=1,setsar=1,format=yuv420p[v]`
+    :`[0:v]scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2:color=${o.bg==='white'?'white':'black'},setsar=1,format=yuv420p[v]`;
+  const out=await runFFmpeg([{name:inN,data:await fileToU8(file)}],['-i',inN,'-filter_complex',fc,'-map','[v]','-map','0:a?',...VQ,'-c:a','aac','-b:a','160k','out.mp4'],'out.mp4',onP);
+  return new Blob([out],{type:'video/mp4'});
+}
+/* Speed: video setpts + audio atempo chain (each step 0.5–2, pitch kept). */
+function atempoChain(sp){ const f=[]; let r=sp; while(r>2){ f.push('atempo=2'); r/=2; } while(r<0.5){ f.push('atempo=0.5'); r/=0.5; } f.push('atempo='+r.toFixed(4)); return f.join(','); }
+async function videoSpeed(file,speed,onP){
+  const sp=Math.max(0.25,Math.min(4,+speed||1)); const inN='input'+(extOf(file)||'.mp4');
+  const out=await runFFmpeg([{name:inN,data:await fileToU8(file)}],['-i',inN,'-filter_complex',`[0:v]setpts=PTS/${sp}[v]`,'-map','[v]','-map','0:a?','-af',atempoChain(sp),...VQ,'-c:a','aac','-b:a','160k','out.mp4'],'out.mp4',onP);
+  return new Blob([out],{type:'video/mp4'});
+}
+async function videoRotate(file,how,onP){
+  const vf={cw:'transpose=1',ccw:'transpose=2','180':'transpose=1,transpose=1',hflip:'hflip',vflip:'vflip'}[how]||'transpose=1';
+  const inN='input'+(extOf(file)||'.mp4');
+  const out=await runFFmpeg([{name:inN,data:await fileToU8(file)}],['-i',inN,'-vf',vf+',format=yuv420p','-map','0:v:0','-map','0:a?',...VQ,'-c:a','copy','out.mp4'],'out.mp4',onP);
+  return new Blob([out],{type:'video/mp4'});
+}
+/* Merge clips of any size/format: each is fitted into the first clip's frame (no stretching), 30fps, 44.1kHz stereo;
+   a clip without sound gets exact-length silence so the concat never shifts. */
+async function videoMerge(files,o,onP){
+  if(files.length<2) throw new Error('NEED_TWO');
+  const info=await videoInfo(files[0]); if(!info||!info.w) throw new Error('VIDEO_INFO');
+  let W=info.w,H=info.h; const k=Math.min(1,1920/Math.max(W,H)); W=even(W*k); H=even(H*k);
+  if(o.frame==='9:16'){ W=720; H=1280; } else if(o.frame==='16:9'){ W=1280; H=720; }
+  const inputs=[], args=[], parts=[]; let extra=files.length;
+  for(let i=0;i<files.length;i++){ const n=`in${i}`+(extOf(files[i])||'.mp4'); inputs.push({name:n,data:await fileToU8(files[i])}); args.push('-i',n); onP&&onP(T('preparing')+` ${i+1}/${files.length}`,null); }
+  const silent=[];
+  for(let i=0;i<files.length;i++){ if(!(await ffHasAudio(files[i],inputs[i].name))){ const d=(await mediaDuration(files[i]))||(await videoInfo(files[i]))?.dur||1; args.push('-f','lavfi','-t',d.toFixed(3),'-i','anullsrc=r=44100:cl=stereo'); silent[i]=extra++; } }
+  let fc='';
+  for(let i=0;i<files.length;i++){
+    fc+=`[${i}:v:0]scale=${W}:${H}:force_original_aspect_ratio=decrease,pad=${W}:${H}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p[v${i}];`;
+    fc+=`[${silent[i]!==undefined?silent[i]:i}:a:0]aformat=sample_rates=44100:channel_layouts=stereo,asetpts=PTS-STARTPTS[a${i}];`;
+    parts.push(`[v${i}][a${i}]`); }
+  fc+=parts.join('')+`concat=n=${files.length}:v=1:a=1[v][a]`;
+  const out=await runFFmpeg(inputs,[...args,'-filter_complex',fc,'-map','[v]','-map','[a]',...VQ,'-c:a','aac','-b:a','160k','out.mp4'],'out.mp4',onP);
+  return new Blob([out],{type:'video/mp4'});
+}
+/* Music on a video: replace the sound or mix under it. Picture is copied (no re-encode, fast). The song is looped
+   if shorter, cut to the video's exact length, and faded out at the end. */
+async function videoMusic(file,o,onP){
+  if(!o.music) throw new Error('MUSIC_NEEDED');
+  const dur=(await mediaDuration(file))||(await videoInfo(file))?.dur; if(!dur) throw new Error('VIDEO_INFO');
+  const inN='input'+(extOf(file)||'.mp4'), mN='music'+(extOf(o.music)||'.mp3');
+  const files=[{name:inN,data:await fileToU8(file)},{name:mN,data:await fileToU8(o.music)}];
+  const hasA=o.mode==='mix'&&await ffHasAudio(file,inN);
+  const mv=(+o.music_vol||(o.mode==='mix'?35:100))/100, fade=Math.min(3,dur/4);
+  const m=`[1:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=${mv.toFixed(2)},atrim=0:${dur.toFixed(3)},afade=t=out:st=${(dur-fade).toFixed(3)}:d=${fade.toFixed(3)}`;
+  const fc=hasA?`${m}[m];[0:a]aformat=sample_rates=44100:channel_layouts=stereo[o];[o][m]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[a]`:`${m}[a]`;
+  const vcodec=/\.(mp4|mov|m4v)$/i.test(inN)?['-c:v','copy']:VQ;
+  const out=await runFFmpeg(files,['-i',inN,'-stream_loop','-1','-i',mN,'-filter_complex',fc,'-map','0:v:0','-map','[a]',...vcodec,'-c:a','aac','-b:a','192k','-t',dur.toFixed(3),'-movflags','+faststart','out.mp4'],'out.mp4',onP);
+  return new Blob([out],{type:'video/mp4'});
+}
+
 const IMG_ACCEPT="image/*,.heic,.heif";
 const AUD_ACCEPT="audio/*,video/*";
 const AUDIO_ONLY_ACCEPT="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.opus";
@@ -2414,6 +2516,25 @@ const CONVERTERS = {
   video_to_size:{ out_size_hint:(o)=>T('est_size').replace('{s}','≤ '+(+o.target||16)+'MB'), cat:'video', title:"דחיסה ליעד גודל", desc:"וידאו שנכנס לוואטסאפ או למייל", in:'file', accept:VID_ACCEPT, tag:'ff', media:true, video:true, noteKey:'size_note_video',
     opts:[{type:'seg',key:'target',label:'opt_target_size',def:'16',options:SIZE_OPTS}],
     run:async(f,o,p)=>{ const b=await videoToSize(f,+o.target||16,p); return {blob:b,name:renameExt(f.name,o.target+'mb.mp4')}; } },
+  video_reels:{ cat:'video', title:"סרטון לרילס / סטורי 9:16", desc:"כל הסרטון נשאר בפריים, עם רקע מטושטש", in:'file', accept:VID_ACCEPT, tag:'ff', media:true, video:true,
+    opts:[{type:'seg',key:'ratio',label:'reels_ratio',def:'9:16',options:[['9:16','9:16'],['1:1','1:1'],['4:5','4:5'],['16:9','16:9']]},
+      {type:'seg',key:'bg',label:'reels_bg',def:'blur',options:[['blur','bg_blur'],['black','reels_black'],['white','reels_white']]},
+      {type:'seg',key:'res',label:'reels_res',def:'720',options:[['720','720p'],['1080','1080p']]}],
+    run:async(f,o,p)=>({blob:await videoReframe(f,o,p),name:renameExt(f.name,o.ratio.replace(':','x')+'.mp4')}) },
+  video_speed:{ cat:'video', title:"שינוי מהירות וידאו", desc:"הילוך איטי או מהיר — הקול נשאר טבעי", in:'file', accept:VID_ACCEPT, tag:'ff', media:true, video:true,
+    opts:[{type:'seg',key:'speed',label:'speed_label',def:'2',options:[['0.5','0.5×'],['0.75','0.75×'],['1.25','1.25×'],['1.5','1.5×'],['2','2×'],['3','3×']]}],
+    run:async(f,o,p)=>({blob:await videoSpeed(f,o.speed,p),name:renameExt(f.name,o.speed+'x.mp4')}) },
+  video_rotate:{ cat:'video', title:"סיבוב / היפוך וידאו", desc:"90°, 180° או מראה", in:'file', accept:VID_ACCEPT, tag:'ff', media:true, video:true,
+    opts:[{type:'seg',key:'how',label:'rotate_label',def:'cw',options:[['cw','rot_cw'],['ccw','rot_ccw'],['180','180°'],['hflip','rot_hflip'],['vflip','rot_vflip']]}],
+    run:async(f,o,p)=>({blob:await videoRotate(f,o.how,p),name:renameExt(f.name,'rotated.mp4')}) },
+  video_merge:{ cat:'video', title:"חיבור סרטונים", desc:"כמה קליפים לסרטון אחד, לפי הסדר", in:'files', accept:VID_ACCEPT, tag:'ff', media:true, video:true, noteKey:'merge_note',
+    opts:[{type:'seg',key:'frame',label:'merge_frame',def:'first',options:[['first','merge_first'],['9:16','9:16'],['16:9','16:9']]}],
+    run:async(fs,o,p)=>({blob:await videoMerge(fs,o,p),name:'merged.mp4'}) },
+  video_music:{ cat:'video', title:"הוספת מוזיקה לסרטון", desc:"החלפת הקול או מוזיקת רקע מתחת לדיבור", in:'file', accept:VID_ACCEPT, tag:'ff', media:true, video:true,
+    opts:[{type:'image',key:'music',label:'music_file',accept:AUD_ACCEPT,icon:'🎵',chooseKey:'choose_music',changeKey:'change_music'},
+      {type:'seg',key:'mode',label:'music_mode',def:'mix',options:[['mix','music_mix'],['replace','music_replace']]},
+      {type:'range',key:'music_vol',label:'music_vol',min:5,max:100,step:5,def:35,fmt:v=>v+'%'}],
+    run:async(f,o,p)=>({blob:await videoMusic(f,o,p),name:renameExt(f.name,'music.mp4')}) },
   video_trim:{ cat:'video', title:"חיתוך וידאו", desc:"נגן — גרור לבחירת קטע", in:'file', accept:VID_ACCEPT, tag:'ff', trim:true, video:true,
     opts:[], run:async(f,o,p)=>{ const b=await trimMedia(f,+o.start||0,+o.end||0,true,p); return {blob:b,name:renameExt(f.name,'trim.'+((extOf(f)||'.mp4').slice(1)))}; } },
   remove_video_audio:{ cat:'video', title:"הסרת קול מווידאו", desc:"וידאו שקט ללא קידוד מחדש של התמונה", in:'file', accept:VID_ACCEPT, tag:'ff', media:true, video:true,
@@ -2686,8 +2807,9 @@ function renderPresetManager(){
   [select,load,save,del].forEach(x=>row.appendChild(x));host.appendChild(row);
 }
 function renderConverterOptions(){const host=$('#cvOptions');if(!host)return;host.innerHTML='';(cv.conv.opts||[]).forEach(o=>host.appendChild(makeOpt(o)));}
-function openConverter(id,initialFile=null){
+function openConverter(id,initialFile=null,keepChain=false){
   const conv=CONVERTERS[id]; if(!conv)return;
+  if(!keepChain) state.chain=[];
   state.recentTools=[id,...state.recentTools.filter(x=>x!==id)].slice(0,8); store.set('cn_recent_tools',state.recentTools); try{renderHomeDiscovery();}catch(e){}
   releaseMediaUrl();
   cv={ id, conv, file:null, files:[], imgFile:null, audFile:null, textVal:'', opts:{}, bigFileConfirmed:false, cancelRequested:false, cancelSupported:isCancellableConverter(id), organizerPages:null, organizerToken:null, _mediaUrl:null };
@@ -2894,6 +3016,8 @@ function friendlyError(e){
   if(raw==='pdf_encrypted_unlock') return T('err_pdf_encrypted_unlock');
   if(raw==='pdf_already_text') return T('err_pdf_already_text');
   if(raw==='srt_needed') return T('err_srt_needed');
+  if(raw==='music_needed') return T('err_music_needed');
+  if(raw==='need_two') return T('err_need_two');
   if(raw==='srt_empty') return T('err_srt_empty');
   if(raw==='ai_need_key') return T('ai_no_key');
   if(raw==='ai_offline') return T('err_ai_offline');
@@ -2932,6 +3056,7 @@ async function runConvert(){
     const t0=performance.now(), warm=FF.loaded;
     const res=await conv.run(input, cv.opts, (label,pct)=>progress(label,pct));
     if(conv.tag==='ff'&&warm) learnSpeed(cv.id,selectedFilesForCurrentConversion().reduce((n,f)=>n+(f&&f.size||0),0),performance.now()-t0);
+    if(res&&res.blob&&recipeable(cv.id)) (state.chain=state.chain||[]).push({id:cv.id,opts:recipeOpts(conv,cv.opts)});
     result(res, conv);
     saveHistory(conv,res);
   }catch(e){ const st=$('#cvStatus'); st.innerHTML=''; const code=String(e?.message||''); if(code==='PDF_CANCEL')return; if(code==='CONVERSION_CANCELLED'){ toast(T('conversion_cancelled')); return; } console.error(e); toast(friendlyError(e),true); }
@@ -2967,9 +3092,114 @@ function result(res, conv){
     const fe=el('div','filename-edit'); const fl=el('label'); fl.textContent=T('output_name'); const fn=el('input','txt'); fn.value=safeDownloadName(res.name||'output'); fn.maxLength=180; fe.appendChild(fl); fe.appendChild(fn); rbox.appendChild(fe);
     const dl=el('button','cta','⬇️ '+T('download')); dl.style.marginTop='10px'; dl.onclick=()=>downloadBlob(res.blob,fn.value||res.name||'output'); rbox.appendChild(dl); appendFolderActions(rbox,res.blob,()=>fn.value||res.name||'output');
     const shareRow=el('div'); shareRow.style.cssText='display:flex;gap:10px;margin-top:10px'; appendShareAction(shareRow,()=>({file:new File([res.blob],safeDownloadName(fn.value||res.name||'output'),{type:res.blob.type||'application/octet-stream'})})); if(shareRow.children.length) rbox.appendChild(shareRow);
+    appendChainActions(st,res);
     if(res.batch){ const note=el('div','warn-box'); note.style.marginTop='10px'; note.textContent=`${T('batch_done')}: ${res.batch.ok}/${res.batch.ok+res.batch.failed.length}`+(res.batch.failed.length?` · ${T('batch_failed')}: ${res.batch.failed.length}`:''); st.appendChild(note); }
     st.appendChild(againBtn());
   }
+}
+/* ---------- Recipes (part פ״ב §2) ----------
+   A recipe = steps [{id, opts}]. The output file of a step is the input of the next. Recorded from real use
+   ("continue with another tool" on a result), so every step was already proven on the user's own file.
+   Files and passwords are never stored: a step that needs one asks for it when the recipe runs. */
+const RC_KEY='cn_recipes';
+function uiDir(){ return ['he','ar'].includes(state.lang)?'rtl':'ltr'; }
+function escapeHtml(v){ return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function recipeable(id){ const c=CONVERTERS[id]; return !!c&&(c.in==='file'||c.in==='files')&&c.out!=='text'&&c.tag!=='ai'&&!c.organizer&&id!=='video_subtitles'; }
+function recipeOpts(conv,o){ const out={}; (conv.opts||[]).forEach(d=>{ if(d.type==='secret'||d.type==='image') return; const v=o[d.key]; if(['string','number','boolean'].includes(typeof v)) out[d.key]=v; });
+  if(conv.trim){ out.start=+o.start||0; out.end=+o.end||0; } return out; }
+const RC_BUILTIN=[
+  {bid:'wa_video',icon:'🟢',tk:'rc_b_wa',steps:[{id:'video_to_size',opts:{target:'16'}}]},
+  {bid:'reels',icon:'📱',tk:'rc_b_reels',steps:[{id:'video_reels',opts:{ratio:'9:16',bg:'blur',res:'720'}},{id:'video_to_size',opts:{target:'50'}}]},
+  {bid:'receipts',icon:'🧾',tk:'rc_b_receipts',steps:[{id:'imgs_to_pdf',opts:{pageSize:'a4'}},{id:'pdf_to_size',opts:{target:'5'}}]},
+  {bid:'photo_web',icon:'🔒',tk:'rc_b_photo',steps:[{id:'remove_image_metadata',opts:{to:'image/jpeg'}},{id:'image_to_size',opts:{target:'500'}}]},
+  {bid:'clean_rec',icon:'🎙️',tk:'rc_b_clean',steps:[{id:'audio_denoise',opts:{strength:'medium'}},{id:'normalize_audio',opts:{target:'-16'}},{id:'audio_convert',opts:{to:'mp3'}}]},
+  {bid:'scan_lock',icon:'📄',tk:'rc_b_scan',steps:[{id:'pdf_searchable',opts:{language:'heb+eng'}},{id:'pdf_protect',opts:{}}]},
+];
+function userRecipes(){ const r=store.get(RC_KEY,[]); return Array.isArray(r)?r.filter(x=>x&&Array.isArray(x.steps)&&x.steps.length&&x.steps.every(st=>CONVERTERS[st.id])):[]; }
+function recipeName(r){ return r.tk?T(r.tk):String(r.name||T('rc_title')); }
+function stepLabel(st){ const c=CONVERTERS[st.id]; let t=convText(st.id,c,'title'); if(c.trim&&st.opts&&st.opts.end>0) t+=` (${fmtTime(st.opts.start||0)}–${fmtTime(st.opts.end)})`; return t; }
+function fmtTime(sec){ sec=Math.max(0,Math.round(sec)); return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0'); }
+function appendChainActions(st,res){
+  if(!res||!res.blob||!recipeable(cv.id)) return;
+  const row=el('div'); row.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin-top:10px';
+  const go=el('button','cta ghost','➡️ '+T('rc_continue')); go.type='button'; go.style.flex='1'; go.id='rcCont';
+  go.onclick=()=>{ const f=new File([res.blob],safeDownloadName(res.name||'output'),{type:res.blob.type||''});
+    const ids=compatibleConverters(f).filter(recipeable).filter(id=>CONVERTERS[id].in==='file');
+    if(!ids.length){ toast(T('no_matching_tools'),true); return; }
+    modal(`<h3>${T('rc_next_q')}</h3><div class="rd" style="margin-bottom:8px">📎 ${escapeHtml(f.name)}</div><div id="rcNext" style="display:grid;gap:8px;max-height:50vh;overflow:auto"></div><div class="mbtns"><button class="mbtn-ghost" onclick="closeModal()">${T('cancel')}</button></div>`);
+    const host=$('#rcNext'); ids.forEach(id=>{ const b=el('button','cta ghost',convText(id,CONVERTERS[id],'title')); b.type='button'; b.style.textAlign='start'; b.dataset.id=id; b.onclick=()=>{ closeModal(); openConverter(id,f,true); }; host.appendChild(b); }); };
+  row.appendChild(go);
+  if((state.chain||[]).length>=2){ const sv=el('button','cta ghost','💾 '+T('rc_save').replace('{n}',state.chain.length)); sv.type='button'; sv.style.flex='1'; sv.id='rcSave'; sv.onclick=saveChainAsRecipe; row.appendChild(sv); }
+  st.appendChild(row);
+}
+function saveChainAsRecipe(){
+  const steps=(state.chain||[]).map(x=>({id:x.id,opts:{...x.opts}})); if(steps.length<2) return;
+  const def=steps.map(stepLabel).join(' + ').slice(0,60);
+  modal(`<h3>${T('rc_name_q')}</h3><input class="txt" id="rcName" maxlength="60" dir="auto"><div class="rd" style="margin-top:8px">${steps.map((x,i)=>(i+1)+'. '+escapeHtml(stepLabel(x))).join('<br>')}</div>
+    <div class="mbtns"><button class="mbtn-ghost" onclick="closeModal()">${T('cancel')}</button><button class="mbtn-primary" id="rcNameOk">${T('save')}</button></div>`);
+  $('#rcName').value=def; $('#rcNameOk').onclick=()=>{ const name=($('#rcName').value||def).trim().slice(0,60); const list=userRecipes(); list.unshift({id:'r'+Date.now().toString(36),name,steps,icon:'🧪'}); store.set(RC_KEY,list.slice(0,30)); closeModal(); toast(T('rc_saved')); };
+}
+function renderRecipes(){
+  const host=$('#rcList'); if(!host) return; host.innerHTML='';
+  const mk=(r,builtin)=>{ const card=el('div','sec'); card.style.cssText='margin:0;padding:14px';
+    const h=el('div'); h.style.cssText='display:flex;align-items:center;gap:10px'; const t=el('b','',escapeHtml((r.icon||'🧪')+' '+recipeName(r))); t.dir=r.tk?uiDir():'auto'; t.style.flex='1'; h.appendChild(t);
+    if(!builtin){ const del=el('button','linkbtn','🗑️'); del.type='button'; del.title=T('preset_delete'); del.onclick=()=>confirmDo(T('rc_del_q'),()=>{ store.set(RC_KEY,userRecipes().filter(x=>x.id!==r.id)); renderRecipes(); },true); h.appendChild(del); }
+    card.appendChild(h);
+    const steps=el('div','rd'); steps.style.margin='6px 0 10px'; r.steps.forEach((x,i)=>{ const d=el('div','',escapeHtml(stepLabel(x))); d.dir=uiDir(); d.innerHTML='<bdi>'+(i+1)+'.</bdi> '+d.innerHTML; steps.appendChild(d); }); card.appendChild(steps);
+    const run=el('button','cta','▶ '+T('rc_run')); run.type='button'; run.dataset.rc=r.bid||r.id; run.onclick=()=>pickForRecipe(r); card.appendChild(run);
+    return card; };
+  const mine=userRecipes(); if(mine.length){ host.appendChild(el('h3','',T('rc_mine'))); mine.forEach(r=>host.appendChild(mk(r,false))); }
+  host.appendChild(el('h3','',T('rc_ready'))); RC_BUILTIN.forEach(r=>host.appendChild(mk(r,true)));
+}
+function pickForRecipe(r){
+  const first=CONVERTERS[r.steps[0].id]; const inp=$('#rcFile'); inp.accept=first.accept||''; inp.multiple=first.in==='files'; inp.value='';
+  inp.onchange=()=>{ const fs=[...(inp.files||[])]; if(fs.length) runRecipe(r,fs); }; inp.click();
+}
+/* Steps that need a file (music) or a password ask for it once, before anything runs. */
+function askRecipeInputs(r){
+  const need=[]; r.steps.forEach((st,i)=>{ (CONVERTERS[st.id].opts||[]).forEach(o=>{ if(o.type==='secret'||o.type==='image') need.push({i,o,label:stepLabel(st)}); }); });
+  if(!need.length) return Promise.resolve({});
+  return new Promise((res,rej)=>{ const vals={};
+    modal(`<h3>${T('rc_needs')}</h3><div id="rcNeeds" style="display:grid;gap:12px"></div><div class="mbtns"><button class="mbtn-ghost" id="rcNo">${T('cancel')}</button><button class="mbtn-primary" id="rcYes">${T('rc_run')}</button></div>`);
+    const host=$('#rcNeeds'); let done=false; const wrap=$('#modalWrap');
+    need.forEach((n,k)=>{ const row=el('div'); const lab=el('div','rl',(n.i+1)+'. '+n.label+' — '+T(n.o.label)); row.appendChild(lab);
+      const inp=el('input','txt'); if(n.o.type==='secret'){ inp.type='password'; inp.autocomplete='off'; } else { inp.type='file'; inp.accept=n.o.accept||IMG_ACCEPT; }
+      inp.dataset.k=k; row.appendChild(inp); host.appendChild(row); });
+    const obs=new MutationObserver(()=>{ if(!wrap.classList.contains('open')&&!done){ done=true; obs.disconnect(); rej(new Error('PDF_CANCEL')); } }); obs.observe(wrap,{attributes:true,attributeFilter:['class']});
+    $('#rcNo').onclick=()=>closeModal();
+    $('#rcYes').onclick=()=>{ for(const inp of host.querySelectorAll('input')){ const n=need[+inp.dataset.k]; const v=n.o.type==='secret'?inp.value:(inp.files&&inp.files[0]);
+        if(!v){ toast(T('rc_fill_all'),true); return; } (vals[n.i]=vals[n.i]||{})[n.o.key]=v; }
+      done=true; obs.disconnect(); closeModal(); res(vals); };
+  });
+}
+async function runRecipe(r,files){
+  const st=$('#rcStatus'); let extra;
+  try{ extra=await askRecipeInputs(r); }catch(e){ return; }
+  if(r.steps.some(x=>CONVERTERS[x.id].tag==='ff')&&navigator.onLine===false&&!FF.loaded&&!(await offlineHit(ffCoreBases(false)[0]+'/ffmpeg-core.wasm'))){ toast(T('err_ff_offline'),true); return; }
+  cv={...cv,cancelRequested:false,cancelSupported:false};
+  document.querySelectorAll('#rcList button').forEach(b=>b.disabled=true);
+  const show=(label,pct)=>{ st.innerHTML=''; const box=el('div','prog'); if(pct==null) box.appendChild(el('div','spin')); const pl=el('div','pl'); pl.textContent=label+(pct==null?'':' '+Math.round(pct)+'%'); box.appendChild(pl);
+    if(pct!=null){ const bar=el('div','bar'); const i=el('i'); i.style.width=Math.max(0,Math.min(100,pct))+'%'; bar.appendChild(i); box.appendChild(bar); } st.appendChild(box); st.scrollIntoView({block:'nearest',behavior:'smooth'}); };
+  let input=CONVERTERS[r.steps[0].id].in==='files'?files:files[0], res=null;
+  try{
+    for(let i=0;i<r.steps.length;i++){
+      const step=r.steps[i], conv=CONVERTERS[step.id], head=`${T('rc_step')} ${i+1}/${r.steps.length} · ${convText(step.id,conv,'title')}`;
+      const one=Array.isArray(input)?input:[input];
+      if(conv.in==='file'&&!acceptFile(one[0],conv.accept)) throw Object.assign(new Error('RC_STEP_TYPE'),{step:i+1});
+      const opts={}; (conv.opts||[]).forEach(o=>{ opts[o.key]=o.scale?o.def*o.scale:o.def; }); Object.assign(opts,step.opts||{},extra[i]||{});
+      if(conv.trim){ const d=await mediaDuration(one[0]); if(d&&opts.end>d) opts.end=d; if(!(opts.end>opts.start)) opts.end=d||0; }
+      show(head,null);
+      try{ res=await conv.run(conv.in==='files'?one:one[0],opts,(label,pct)=>show(head+(label?' — '+label:''),pct)); }
+      catch(e){ if(String(e&&e.message)==='ALREADY_SMALL'&&conv.in==='file'){ res={blob:one[0],name:one[0].name}; } else throw e; } // already small enough → pass it on unchanged
+      if(!res||!res.blob) throw new Error('RC_NO_FILE');
+      input=new File([res.blob],safeDownloadName(res.name||'output'),{type:res.blob.type||''});
+    }
+    const out=input; st.innerHTML=`<div class="result"><div class="ri">✅</div><div class="rt">${T('done')} · ${escapeHtml(recipeName(r))}</div><div class="rs">${escapeHtml(out.name)} · ${fmtBytes(out.size)}</div></div>`;
+    const rb=st.querySelector('.result'); const dl=el('button','cta','⬇️ '+T('download')); dl.style.marginTop='10px'; dl.onclick=()=>downloadBlob(out,out.name); rb.appendChild(dl);
+    const row=el('div'); row.style.cssText='display:flex;gap:10px;margin-top:10px'; appendShareAction(row,()=>({file:out})); rb.appendChild(row);
+  }catch(e){ st.innerHTML=''; const code=String(e&&e.message||''); if(code==='PDF_CANCEL') return;
+    if(code==='RC_STEP_TYPE') toast(T('rc_err_type').replace('{n}',e.step),true); else toast(friendlyError(e),true); }
+  finally{ document.querySelectorAll('#rcList button').forEach(b=>b.disabled=false); }
 }
 function shareFileSupported(file){ try{ return !!(navigator.canShare&&navigator.canShare({files:[file]})); }catch(e){ return false; } }
 function appendShareAction(host,getPayload){
@@ -3649,7 +3879,7 @@ window.CN_TOPICS = {
     "convert audio to mp3","wav to mp3","m4a to mp3","конвертировать аудио в mp3","convertir audio a mp3","تحويل الصوت إلى mp3"],
   audio_tags:["להוסיף תמונה לשיר","לשים עטיפה לשיר","לשנות את שם האמן בשיר","תגיות לשיר","שם השיר לא מופיע בנגן","תמונת אלבום","לערוך פרטי MP3","מטא דאטה לשיר",
     "add cover art to mp3","edit mp3 tags","song title and artist","обложка для mp3","теги mp3","carátula del mp3","etiquetas mp3","غلاف الأغنية"],
-  extract_audio:["להוציא את המוזיקה מהסרטון","לשמור את השיר מהסרטון","רק את המוזיקה","להוציא את השיר מסרטון","רק את הקול מהווידאו","להוציא MP3 מסרטון","להפוך סרטון לשיר","להוריד את הסאונד מהסרטון","סרטון לאודיו",
+  extract_audio:["להוציא את המוזיקה מהסרטון","לשמור את השיר מהסרטון","רק את המוזיקה","להוציא את השיר מסרטון","רק את הקול מהווידאו","להוציא MP3 מסרטון","לשמור רק את השמע","להוריד את הסאונד","וידאו לאודיו",
     "extract audio from video","video to mp3","get the sound from a video","извлечь звук из видео","sacar el audio de un vídeo","استخراج الصوت من فيديو"],
   audio_trim:["רק את הפזמון","קטע מהשיר","חלק מהשיר","לשמור רק קטע","לחתוך שיר","לקצר שיר","לחתוך הקלטה","רק חלק מהשיר","לחתוך את ההתחלה של השיר","רינגטון משיר","לגזור קטע מהשמע",
     "trim audio","cut a song","make a ringtone","обрезать песню","recortar canción","قص الأغنية"],
@@ -3685,6 +3915,16 @@ window.CN_TOPICS = {
     "page numbers","number the pages","номера страниц","números de página","ترقيم الصفحات"],
   pdf_watermark:["סימן מים ל-PDF","לכתוב טיוטה על המסמך","חותמת על PDF","להוסיף 'סודי' למסמך",
     "watermark pdf","stamp a pdf","водяной знак pdf","marca de agua pdf","علامة مائية pdf"],
+  video_reels:["סרטון לרילס","סרטון לאורך לסטורי","סרטון רוחבי לטיקטוק","רקע מטושטש לסרטון","להתאים סרטון לאינסטגרם בלי לחתוך","סרטון מרובע","9:16",
+    "video for reels","landscape to vertical video","blur background video","видео для рилс","vídeo para reels","فيديو للريلز"],
+  video_speed:["להאיץ סרטון","הילוך איטי","להאט את הסרטון","סרטון במהירות כפולה","להריץ מהר את הסרטון",
+    "speed up video","slow motion","ускорить видео","acelerar vídeo","تسريع الفيديو"],
+  video_rotate:["הסרטון הפוך","לסובב סרטון","הסרטון על הצד","לסובב וידאו ב-90 מעלות","אפקט מראה לסרטון",
+    "rotate video","video is sideways","flip video","повернуть видео","girar vídeo","تدوير الفيديو"],
+  video_merge:["לחבר סרטונים","לאחד כמה קליפים","לחבר שני סרטונים לאחד","להדביק סרטונים אחד אחרי השני",
+    "merge videos","join clips","combine videos","объединить видео","unir vídeos","دمج الفيديوهات"],
+  video_music:["להוסיף מוזיקה לסרטון","לשים שיר על סרטון","מוזיקת רקע לסרטון","להחליף את הסאונד בסרטון בשיר",
+    "add music to video","background music video","добавить музыку в видео","añadir música al vídeo","إضافة موسيقى للفيديو"],
   video_subtitles:["כתוביות צרובות","לצרוב כתוביות בסרטון","להוסיף כתוביות לסרטון לאינסטגרם","כתוביות שמופיעות על הסרטון","סרטון עם כתוביות בעברית","טקסט על הסרטון שמסונכרן לדיבור",
     "burn subtitles","hardcode captions","add captions to video","вшить субтитры","subtítulos incrustados","حرق الترجمة في الفيديو"],
   pdf_searchable:["PDF שאפשר לחפש בו","לחפש מילה במסמך סרוק","להפוך סריקה ל-PDF עם טקסט","PDF סרוק עם שכבת טקסט","שהמסמך הסרוק יהיה ניתן לחיפוש",
@@ -3756,6 +3996,8 @@ window.CN_TOPICS = {
     "huge file","out of memory","phone freezes","огромный файл","archivo enorme","ملف ضخم"],
   h_aikey:["מפתח בינה","מפתח API","לחבר ג׳מיני","איך משיגים מפתח","Groq","להפעיל את הבינה","מפתח חינמי","מפתח בחינם","בלי לשלם על מפתח",
     "ai key","api key","free key","connect gemini","ключ ии","clave de ia","مفتاح الذكاء الاصطناعي"],
+  h_recipes:["כמה פעולות ברצף","לעשות כמה המרות בבת אחת","מתכון","לשמור רצף פעולות","אוטומציה של המרות","לחתוך ואז להקטין ואז לשתף","מתכונים",
+    "recipe","chain conversions","several steps at once","рецепт","receta","وصفة"],
   h_share:["לשתף קובץ לאפליקציה","לשלוח מוואטסאפ לכאן","איך פותחים קובץ מהגלריה באפליקציה","לשתף לקונברט נסט","לשלוח את התוצאה","לשתף את התוצאה בוואטסאפ",
     "share a file to the app","send from whatsapp","share the result","поделиться файлом","compartir archivo","مشاركة ملف"],
   h_install:["להתקין את האפליקציה","להוסיף למסך הבית","אייקון בטלפון","להתקין כאפליקציה",
@@ -3780,6 +4022,7 @@ window.CN_HELP = {
   h_install:{go:null,he:'בכרום: תפריט ⋮ ← "הוסף למסך הבית" / "התקן אפליקציה". אחרי ההתקנה היא נפתחת כמו אפליקציה ואפשר לשתף אליה קבצים.',en:'In Chrome: ⋮ menu → "Add to Home screen" / "Install app". After that it opens like an app and you can share files to it.',ru:'В Chrome: меню ⋮ → «Установить приложение».',es:'En Chrome: menú ⋮ → "Instalar aplicación".',ar:'في كروم: القائمة ⋮ ← "تثبيت التطبيق".'},
   h_backup:{go:'settings',he:'בהגדרות ← נתונים: "גיבוי הגדרות" שומר שפה, ערכת צבע, שם ופריסטים לקובץ. מפתח הבינה לא נכלל בגיבוי — מזינים אותו שוב בטלפון החדש.',en:'Settings → Data: "Backup settings" saves language, theme, name and presets to a file. The AI key is never included — enter it again on the new phone.',ru:'Настройки → Данные: резервная копия настроек. Ключ ИИ не сохраняется — введите его снова.',es:'Ajustes → Datos: copia de seguridad. La clave de IA no se incluye.',ar:'الإعدادات ← البيانات: نسخة احتياطية. مفتاح الذكاء الاصطناعي لا يُضمَّن.'},
   h_favorites:{go:null,he:'בכל כלי יש ☆ — לחיצה מוסיפה אותו למועדפים בדף הבית. הכלים האחרונים מופיעים שם לבד, ו"היסטוריית המרות" נמצאת בהגדרות.',en:'Every tool has a ☆ — tap it to pin it to Favorites on Home. Recent tools appear there automatically, and the conversion history is in Settings.',ru:'Нажмите ☆ у инструмента, чтобы добавить в избранное. История — в настройках.',es:'Pulsa ☆ en una herramienta para añadirla a favoritos. El historial está en Ajustes.',ar:'اضغط ☆ لإضافة أداة إلى المفضلة. السجل في الإعدادات.'},
+  h_recipes:{go:'recipes',he:'מתכון מריץ כמה כלים ברצף על אותו קובץ בלחיצה אחת — למשל "סרטון לוואטסאפ" או "קבלות למייל". יש מתכונים מוכנים, ואפשר ליצור משלך: אחרי המרה לחץ "המשך עם כלי אחר", ואחרי שני שלבים "שמור כמתכון".',en:'A recipe runs several tools in a row on the same file with one tap — e.g. "Video for WhatsApp" or "Receipts for email". There are ready ones, and you can make your own: after a conversion tap "Continue with another tool", and after two steps "Save as recipe".',ru:'Рецепт запускает несколько инструментов подряд для одного файла одним нажатием. Есть готовые, а свой можно создать: после конвертации нажмите «Продолжить другим инструментом», после двух шагов — «Сохранить как рецепт».',es:'Una receta ejecuta varias herramientas seguidas sobre el mismo archivo con un toque. Hay recetas listas y puedes crear la tuya: tras una conversión toca «Seguir con otra herramienta» y, tras dos pasos, «Guardar como receta».',ar:'الوصفة تشغّل عدة أدوات متتالية على نفس الملف بلمسة واحدة. توجد وصفات جاهزة ويمكنك إنشاء وصفتك: بعد التحويل اضغط «المتابعة بأداة أخرى»، وبعد خطوتين «حفظ كوصفة».'},
   h_presets:{go:null,he:'בכלים עם אפשרויות יש "שמור פריסט" — שומר את ההגדרות (למשל איכות ויחס תצוגה) ובפעם הבאה בוחרים אותן בלחיצה.',en:'Tools with options have "Save preset" — it keeps your settings (quality, aspect…) so next time it is one tap.',ru:'В инструментах с параметрами есть «Сохранить пресет».',es:'Las herramientas con opciones tienen "Guardar ajuste".',ar:'في الأدوات ذات الخيارات يوجد "حفظ الإعداد".'},
   h_language:{go:'settings',he:'את השפה מחליפים בהגדרות ← כללי ← שפה (עברית, אנגלית, רוסית, ספרדית, ערבית). פתחתי לך את ההגדרות.',en:'Change the language in Settings → General → Language (Hebrew, English, Russian, Spanish, Arabic). I opened Settings.',ru:'Язык меняется в Настройки → Общие → Язык.',es:'Cambia el idioma en Ajustes → General → Idioma.',ar:'غيّر اللغة من الإعدادات ← عام ← اللغة.'},
   h_theme:{go:null,he:'🌙 בכותרת מחליף יום/לילה, ו-🎨 מחליף ערכת צבע (זהב, אמרלד, ספיר, רובי, אמטיסט).',en:'🌙 in the header switches day/night, and 🎨 changes the color theme.',ru:'🌙 — день/ночь, 🎨 — цветовая тема.',es:'🌙 cambia día/noche y 🎨 el tema de color.',ar:'🌙 للتبديل بين النهار والليل و🎨 لتغيير الألوان.'},
@@ -3832,8 +4075,8 @@ window.CN_HELP = {
     actions:{
       openTool:{desc:'open a conversion tool by its id', args:'{"id":"<tool id from the list>"}', done:true,
         run:a=>{ const id=a&&a.id; if(!CONVERTERS[id]) throw new Error('unknown tool'); openConverter(id); setTimeout(()=>{ try{ AppNestAssistant.close(); }catch(e){} },1100); return true; } },
-      openScreen:{desc:'open settings or about', args:'{"screen":"settings|about|home"}', done:true,
-        run:a=>{ const sc=a&&a.screen; if(!['settings','about','home'].includes(sc)) throw new Error('screen'); show(sc); return true; } },
+      openScreen:{desc:'open settings, about or recipes', args:'{"screen":"settings|about|home|recipes"}', done:true,
+        run:a=>{ const sc=a&&a.screen; if(!['settings','about','home','recipes'].includes(sc)) throw new Error('screen'); show(sc); return true; } },
     },
     readAiConfig:()=>aiReady()?{provider:state.ai.provider}:null,
     callAI:prompt=>aiText(prompt,{temperature:0.4}),
