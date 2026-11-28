@@ -47,12 +47,18 @@
 
   <h2>3. אחסון מקומי</h2>
   <div class="card">
-    ההגדרות שלך (שפה, ערכת צבע, שם משתמש והיסטוריית המרות בסיסית) נשמרות ב-<code>localStorage</code> של הדפדפן. מפתח API נשמר כברירת מחדל רק למשך סשן הדפדפן; רק אם בוחרים במפורש “זכור את המפתח במכשיר” הוא נשמר ב-<code>localStorage</code>. ניתן להסיר אותו בכל רגע באמצעות “שכח מפתח” או ניקוי נתוני האתר.
+    ההגדרות שלך (שפה, ערכת צבע, שם משתמש והיסטוריית המרות בסיסית) נשמרות ב-<code>localStorage</code> של הדפדפן. מפתח API נשמר כברירת מחדל רק למשך סשן הדפדפן. רק אם בוחרים במפורש “זכור את המפתח במכשיר” הוא נשמר במכשיר — <b>מוצפן (AES-256-GCM)</b> במפתח הצפנה שנשאר בדפדפן ולא ניתן לייצוא. ההצפנה מגינה על המפתח כשהוא שמור, לא מפני קוד זדוני שרץ באפליקציה עצמה. המפתח לעולם לא נכלל בקובץ הגיבוי, וניתן להסיר אותו בכל רגע באמצעות “שכח מפתח”.
+  </div>
+
+  <h2>3א. העוזר וקבצים ששותפו אל האפליקציה</h2>
+  <div class="card">
+    <b>העוזר (🪄)</b> מבין שאלות באופן מקומי, בלי אינטרנט ובלי מפתח; השיחה נשמרת רק במכשיר. רק אם חיברת מפתח בינה ושאלת משהו שהעוזר המקומי לא הבין — השאלה נשלחת לספק שבחרת.
+    <b>קבצים ששותפו</b> אל ConvertNest (למשל מוואטסאפ) נשמרים זמנית במטמון של הדפדפן רק עד שהאפליקציה נפתחת, ואז נמחקים.
   </div>
 
   <h2>4. פיצ׳רי בינה מלאכותית (Pro · BYOK)</h2>
   <div class="card">
-    פיצ׳רים אופציונליים כמו תמלול, סיכום ותיאור תמונה דורשים <b>מפתח API משלך</b> (Gemini / OpenAI / Claude).
+    פיצ׳רים אופציונליים כמו תמלול, סיכום ותיאור תמונה דורשים <b>מפתח API משלך</b> (Gemini / Groq / OpenAI / Claude), או שרת מקומי במחשב שלך כמו LM Studio.
     כאשר אתה משתמש בהם, הטקסט או האודיו הרלוונטי נשלח <b>ישירות מהדפדפן שלך אל הספק שבחרת</b> — ולא דרכנו.
     השימוש כפוף למדיניות הפרטיות של אותו ספק. המפתח נשלח רק לספק שבחרת לצורך הקריאה ואינו נשלח אלינו. כברירת מחדל הוא נשמר רק לסשן, אלא אם בחרת במפורש לזכור אותו במכשיר.
   </div>
@@ -84,12 +90,18 @@
 
   <h2 style="direction:ltr;text-align:left">3. Local storage</h2>
   <div class="card" style="direction:ltr;text-align:left">
-    Your settings (language, theme, username and basic conversion history) are saved in the browser's <code>localStorage</code>. API keys are session-only by default; only if you explicitly choose “Remember key on this device” are they persisted in <code>localStorage</code>. You can remove the key at any time with “Forget key” or by clearing site data.
+    Your settings (language, theme, username and basic conversion history) are saved in the browser's <code>localStorage</code>. API keys are session-only by default. Only if you explicitly choose “Remember key on this device” are they saved on the device — <b>encrypted (AES-256-GCM)</b> with a non-exportable key that stays in the browser. Encryption protects the stored key, not against malicious code running inside the app itself. The key is never included in backup files, and “Forget key” removes it at any time.
+  </div>
+
+  <h2 style="direction:ltr;text-align:left">3a. The assistant and files shared to the app</h2>
+  <div class="card" style="direction:ltr;text-align:left">
+    <b>The assistant (🪄)</b> understands questions locally, with no internet and no key; the chat is stored only on the device. Only if you connected an AI key and ask something the local assistant did not understand is the question sent to the provider you chose.
+    <b>Files shared</b> to ConvertNest (for example from WhatsApp) are kept briefly in the browser cache until the app opens, then deleted.
   </div>
 
   <h2 style="direction:ltr;text-align:left">4. AI features (Pro · BYOK)</h2>
   <div class="card" style="direction:ltr;text-align:left">
-    Optional features like transcription, summary and image description require <b>your own API key</b> (Gemini / OpenAI / Claude). When you use them, the relevant text or audio is sent <b>directly from your browser to the provider you chose</b> — not through us. That use is governed by the provider's own privacy policy. The key is sent only to the provider you selected for the request and is never sent to us. By default it is kept only for the browser session unless you explicitly choose to remember it on the device.
+    Optional features like transcription, summary and image description require <b>your own API key</b> (Gemini / Groq / OpenAI / Claude), or a local server on your own computer such as LM Studio. When you use them, the relevant text or audio is sent <b>directly from your browser to the provider you chose</b> — not through us. That use is governed by the provider's own privacy policy. The key is sent only to the provider you selected for the request and is never sent to us. By default it is kept only for the browser session unless you explicitly choose to remember it on the device.
   </div>
 
   <h2 style="direction:ltr;text-align:left">5. Third-party libraries</h2>
